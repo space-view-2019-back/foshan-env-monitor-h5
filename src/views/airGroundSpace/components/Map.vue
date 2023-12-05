@@ -1,22 +1,6 @@
 <template>
 	<div class="map-box">
 		<div id="map" class="box"></div>
-		<div id="layer-tip-div" v-show="layerTipVisibility">
-			<div class="pop">
-				<div class="content" v-show="popContentVisible">
-					<span>所属范围：{{ changedRangeInfo.street }}</span>
-					<!-- <span
-						>变化描述：从<span class="span-from-to">{{ changedRangeInfo.from }}</span
-						>到<span class="span-from-to">{{ changedRangeInfo.to }}</span></span
-					> -->
-					<span>变化类型：{{ changedRangeInfo.type }}</span>
-					<span>变化面积：{{ changedRangeInfo.area }}</span>
-					<!-- <span>时间范围：{{ changedRangeInfo.timeRange }}</span> -->
-				</div>
-				<div class="close" @click="layerTipVisibility = false">×</div>
-				<div class="loading" v-show="!popContentVisible">加载中……</div>
-			</div>
-		</div>
 	</div>
 </template>
 
@@ -25,26 +9,13 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import 'ol/ol.css'
 import MapUtility from '@/utils/MapUtility'
 import Bus from '@/utils/eventbus'
-import { MapLayersStore } from '@/store/modules/MapLayers'
-import { reactive } from 'vue'
 import { timeList } from '../hooks/const'
-
-const layersStore = MapLayersStore()
-
-const popContentVisible = ref(true)
-
-let changedRangeInfo = reactive({
-	street: '',
-	from: '',
-	to: '',
-	timeRange: '',
-	area: '',
-	type: '',
-})
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await MapUtility.instance().addShade()
+	MapUtility.instance().addQiandenghu()
+	// MapUtility.instance().addQiandenghuPoint()
 
 	MapUtility.instance().MapControl
 
@@ -65,12 +36,8 @@ async function initMap() {
 	})
 }
 
-const layerTipVisibility = ref(false)
-
 onMounted(initMap)
-onUnmounted(() => {
-	layersStore.$reset()
-})
+onUnmounted(() => {})
 </script>
 
 <style lang="scss" scoped>

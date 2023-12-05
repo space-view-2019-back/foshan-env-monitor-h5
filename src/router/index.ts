@@ -12,31 +12,6 @@ const routes: Array<RouteRecordRaw> = [
 		name: 'airGroundSpace',
 		component: () => import('@/views/airGroundSpace/index.vue'),
 	},
-	// {
-	// 	path: '/water',
-	// 	name: 'water',
-	// 	component: () => import('@/views/waterEnv/index.vue'),
-	// },
-	// {
-	// 	path: '/ecology',
-	// 	name: 'ecology',
-	// 	component: () => import('@/views/ecology/index.vue'),
-	// },
-	// {
-	// 	path: '/PV',
-	// 	name: 'PV',
-	// 	component: () => import('@/views/ecology/index.vue'),
-	// },
-	// {
-	// 	path: '/map',
-	// 	name: 'map',
-	// 	component: () => import('@/views/app/components/Map.vue'),
-	// },
-	// {
-	// 	path: '/GEP',
-	// 	name: 'GEP',
-	// 	component: () => import('@/views/GEP/index.vue'),
-	// },
 ]
 
 const router = createRouter({

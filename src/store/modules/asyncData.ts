@@ -1,7 +1,5 @@
 import { defineStore } from 'pinia'
-import { getAtmParamType } from '@/api/atmosphere/basic'
 import { IndexType } from '@/utils/const'
-import { MapLayersStore } from './MapLayers'
 
 type indexOptions = { label: string; value: string }[]
 type IndexType = {
@@ -36,8 +34,6 @@ let indexType: IndexType = (localStorage.getItem(IndexType) &&
 	},
 ]
 
-const LayersStore = MapLayersStore()
-
 export const asyncData = defineStore('asyncData', {
 	state: (): asyncDataType => {
 		return {
@@ -46,7 +42,7 @@ export const asyncData = defineStore('asyncData', {
 				monitorOptions: [],
 				warningMonitorType: '所有',
 				index: indexType,
-				lineData: []
+				lineData: [],
 			},
 		}
 	},
@@ -78,6 +74,6 @@ export const asyncData = defineStore('asyncData', {
 		},
 		setLineData(data: any) {
 			this.lineData = data
-		}
+		},
 	},
 })

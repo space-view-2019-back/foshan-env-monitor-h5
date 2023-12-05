@@ -3,14 +3,10 @@
 		<Header :title="title" index="AQI" value="16" />
 		<Map />
 		<CurrentWeather hideRouter />
-		<MonthBar v-show="ecology.showImage" :data="data" class="month-bar" />
+		<MonthBar :data="data" class="month-bar" />
 		<Foot />
 
-		<EditModal />
 		<SelectDateSwipe />
-		<!-- <SearchVue /> -->
-
-		<PictureDialogVue />
 	</div>
 </template>
 
@@ -20,15 +16,11 @@ import Header from '@/components/header.vue'
 import CurrentWeather from '@/components/CurrentWeather.vue'
 import MonthBar from '@/components/MonthBar.vue'
 import Foot from './components/foot.vue'
-import EditModal from './components/EditModal.vue'
-import { ecologyStore } from '@/store/modules/ecology'
 import Map from './components/Map.vue'
 import SelectDateSwipe from './components/SelectDateSwipe.vue'
-import PictureDialogVue from './components/PictureDialog.vue'
 import { timeList } from './hooks/const'
 
 const title = '空天地智能监测技术赋能城市水体生态治理场景示范'
-const ecology = ecologyStore()
 const data = ref()
 onMounted(() => {
 	data.value = timeList

@@ -6,7 +6,6 @@ import type {
 	FunctionalComponent,
 	PropType as VuePropType,
 } from 'vue'
-import type * as Cesium from 'cesium'
 declare global {
 	const __APP_INFO__: {
 		pkg: {

@@ -15,9 +15,21 @@ async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await MapUtility.instance().addShade()
 	MapUtility.instance().addQiandenghu()
-	// MapUtility.instance().addQiandenghuPoint()
+	MapUtility.instance().addHuangdongjing()
 
-	MapUtility.instance().MapControl
+	const points = [
+		{
+			x: 113.14206855773032,
+			y: 23.0529126220878,
+			name: '千灯湖',
+		},
+		{
+			x: 113.02453345315254,
+			y: 23.140466476104663,
+			name: '黄洞径水库',
+		},
+	]
+	MapUtility.instance().addQiandenghuPoint(points)
 
 	Bus.$emit('loadSelect')
 	Bus.$emit('selectHistory', timeList[timeList.length - 1].label)

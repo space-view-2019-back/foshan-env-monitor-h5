@@ -550,34 +550,71 @@ export default class MapUtility {
 			MapUtility.instance().MapControl?.addLayer(vectorLayer)
 		})
 	}
+	public async addHuangdongjing() {
+		await Service.get({
+			url: '/huangdongjing.json',
+			baseURL: '',
+		}).then((json) => {
+			let geometry
+			try {
+				geometry = new GeoJSON().readGeometry(json.data)
+			} catch {
+				console.error('json字符串转换为Feature对象时出错！')
+			}
+			var feature = new Feature({
+				geometry: geometry,
+			})
+			var vectorLayer = new VectorLayer({
+				source: new VectorSource({
+					features: [feature],
+				}),
+				style: new Style({
+					fill: new Fill({
+						color: 'rgba(247,160,0,0.5)',
+					}),
+					stroke: new Stroke({
+						color: 'rgba(68,141,242,1)',
+						width: 1,
+					}),
+				}),
+			})
+			MapUtility.instance().MapControl?.addLayer(vectorLayer)
+		})
+	}
 
-	public addQiandenghuPoint() {
-		// var feature = new Feature({
-		// 	geometry: new Point(fromLonLat([113.14136855773032, 23.0529126220878])),
-		// 	name: '千灯湖',
-		// })
-		// var vectorLayer = new VectorLayer({
-		// 	source: new VectorSource({
-		// 		features: [feature],
-		// 	}),
-		// 	style: new Style({
-		// 		image: new Circle({
-		// 			radius: 6,
-		// 			fill: new Fill({ color: 'red' }),
-		// 			stroke: new Stroke({ color: 'white', width: 2 }),
-		// 		}),
-		// 		text: new Text({
-		// 			text: '千灯湖',
-		// 			font: '48px Calibri,sans-serif',
-		// 			fill: new Fill({ color: '#0f0' }),
-		// 			stroke: new Stroke({
-		// 				color: '#fff',
-		// 				width: 2,
-		// 			}),
-		// 		}),
-		// 	}),
-		// })
-		// MapUtility.instance().MapControl?.addLayer(vectorLayer)
+	public addQiandenghuPoint(arr: any) {
+		if (!this.markerLayer) {
+			this.markerLayer = new VectorLayer({
+				source: new VectorSource({
+					wrapX: false,
+				}),
+			})
+			MapUtility.instance().MapControl?.addLayer(this.markerLayer)
+		}
+		arr.forEach((point) => {
+			const style = new Style({
+				image: new Icon({
+					src: markerIcon,
+					scale: 0.3,
+				}),
+				text: new Text({
+					text: point.name,
+					fill: new Fill({
+						color: 'white',
+					}),
+					font: '14px 微软雅黑',
+					offsetY: -40,
+					backgroundFill: new Fill({
+						color: 'rgb(71, 71, 71)',
+					}),
+					overflow: true,
+				}),
+			})
+			// this.markerLayer.getSource()?.clear()
+			const feature = new Feature(new Point([point.x, point.y]))
+			this.markerLayer.getSource()?.addFeature(feature)
+			feature.setStyle(style)
+		})
 	}
 
 	public async addMicrostation(pstyle?: StyleLike, circle?: boolean, layer?: any): Promise<any> {

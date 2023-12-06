@@ -11,41 +11,42 @@ import MapUtility from '@/utils/MapUtility'
 import Bus from '@/utils/eventbus'
 import { timeList } from '../hooks/const'
 
+const points = [
+	{
+		x: 113.14206855773032,
+		y: 23.0529126220878,
+		name: '千灯湖',
+	},
+	{
+		x: 113.02453345315254,
+		y: 23.140466476104663,
+		name: '黄洞径水库',
+	},
+]
+
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await MapUtility.instance().addShade()
-	MapUtility.instance().addQiandenghu()
-	MapUtility.instance().addHuangdongjing()
-
-	const points = [
-		{
-			x: 113.14206855773032,
-			y: 23.0529126220878,
-			name: '千灯湖',
-		},
-		{
-			x: 113.02453345315254,
-			y: 23.140466476104663,
-			name: '黄洞径水库',
-		},
-	]
-	MapUtility.instance().addQiandenghuPoint(points)
 
 	Bus.$emit('loadSelect')
 	Bus.$emit('selectHistory', timeList[timeList.length - 1].label)
 
-	MapUtility.instance().MapControl?.on('moveend', (e) => {
-		const zoom = e.map.getView().getZoom()!
-		if (zoom < 11.6) {
-			Bus.$emit('setPVCeilingStrokeWidth', 0.5)
-		} else if (zoom >= 11.6 && zoom < 14.4) {
-			Bus.$emit('setPVCeilingStrokeWidth', 0.8)
-		} else if (zoom >= 14.4 && zoom < 16.2) {
-			Bus.$emit('setPVCeilingStrokeWidth', 1.2)
-		} else if (zoom >= 16.2) {
-			Bus.$emit('setPVCeilingStrokeWidth', 1.8)
-		}
-	})
+	await MapUtility.instance().addQiandenghu()
+	await MapUtility.instance().addHuangdongjing()
+	MapUtility.instance().addLabels(points)
+
+	// MapUtility.instance().MapControl?.on('moveend', (e) => {
+	// 	const zoom = e.map.getView().getZoom()!
+	// 	if (zoom < 11.6) {
+	// 		Bus.$emit('setPVCeilingStrokeWidth', 0.5)
+	// 	} else if (zoom >= 11.6 && zoom < 14.4) {
+	// 		Bus.$emit('setPVCeilingStrokeWidth', 0.8)
+	// 	} else if (zoom >= 14.4 && zoom < 16.2) {
+	// 		Bus.$emit('setPVCeilingStrokeWidth', 1.2)
+	// 	} else if (zoom >= 16.2) {
+	// 		Bus.$emit('setPVCeilingStrokeWidth', 1.8)
+	// 	}
+	// })
 }
 
 onMounted(initMap)

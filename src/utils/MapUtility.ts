@@ -41,6 +41,11 @@ const tianditu_token: string = 'c53adf33f6ac2f6ca54c3f9c9233f125'
 interface InitMapOptions {
 	openStreetMap?: boolean
 }
+interface Label {
+	x: number
+	y: number
+	name: string
+}
 var projection = getProjection('EPSG:4326')
 var projectionExtent = projection?.getExtent()
 const matrixIds = [
@@ -425,7 +430,7 @@ export default class MapUtility {
 		layer.setStyle(s)
 	}
 	/**
-	 * 为行政区域添加背景遮罩
+	 * 佛山各行政区(非遮罩)
 	 */
 	public async addRegion() {
 		//行政区划
@@ -582,13 +587,14 @@ export default class MapUtility {
 		})
 	}
 
-	public addQiandenghuPoint(arr: any) {
+	public addLabels(arr: Label[]) {
 		if (!this.markerLayer) {
 			this.markerLayer = new VectorLayer({
 				source: new VectorSource({
 					wrapX: false,
 				}),
 			})
+			this.markerLayer.set('name', 'markers')
 			MapUtility.instance().MapControl?.addLayer(this.markerLayer)
 		}
 		arr.forEach((point) => {
@@ -610,9 +616,8 @@ export default class MapUtility {
 					overflow: true,
 				}),
 			})
-			// this.markerLayer.getSource()?.clear()
 			const feature = new Feature(new Point([point.x, point.y]))
-			this.markerLayer.getSource()?.addFeature(feature)
+			this.markerLayer!.getSource()?.addFeature(feature)
 			feature.setStyle(style)
 		})
 	}

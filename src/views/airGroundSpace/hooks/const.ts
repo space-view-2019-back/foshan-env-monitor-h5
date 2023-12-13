@@ -970,6 +970,14 @@ export const timeList = [
 		url: 'https://tiles.qxsjcloud.com/services/foshanshi21_22/tiles/{z}/{x}/{y}.png',
 	},
 	{
+		label: '2021年12月5日',
+		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20211205Sentinel2/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2021年12月10日',
+		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20211210Sentinel2/tiles/{z}/{x}/{y}.png',
+	},
+	{
 		label: '2022年5月',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai_202205/tiles/{z}/{x}/{y}.png',
 	},
@@ -980,6 +988,14 @@ export const timeList = [
 	{
 		label: '2022年10月21日',
 		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20221021Sentinel2/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2022年11月25日',
+		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20221125Sentinel2/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2022年11月30日',
+		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20221130Sentinel2/tiles/{z}/{x}/{y}.png',
 	},
 	{
 		label: '2023年1月19日',

@@ -26,10 +26,11 @@ const points = [
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
-	await MapUtility.instance().addShade()
+	await MapUtility.instance().addShade(true)
 
 	Bus.$emit('loadSelect')
-	Bus.$emit('selectHistory', timeList[timeList.length - 1].label)
+	Bus.$emit('selectHistory', '2021年1月19日' || timeList[timeList.length - 1].label)
+	console.log('map')
 
 	await MapUtility.instance().addQiandenghu()
 	await MapUtility.instance().addHuangdongjing()

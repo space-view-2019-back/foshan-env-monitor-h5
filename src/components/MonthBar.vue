@@ -42,6 +42,7 @@ import {
 import { NDatePicker } from 'naive-ui'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
 import Bus from '@/utils/eventbus'
+import { MapLayersStore } from '@/store/modules/MapLayers'
 
 type PropsType = {
 	data: getWaterTimeListModal[]
@@ -50,6 +51,8 @@ type PropsType = {
 const props = withDefaults(defineProps<PropsType>(), {
 	data: [],
 })
+
+const store = MapLayersStore()
 
 const Emits = defineEmits(['changTime'])
 
@@ -67,7 +70,12 @@ const left = computed(() => {
 })
 watch([() => props.data], () => {
 	maxLength.value = props.data.length
-	setIndex(maxLength.value - 1)
+	// 这里设置第四个图层
+	setIndex(4 || maxLength.value - 1)
+	//设置完之后，设置水质参数图层，避免水质参数被覆盖
+	setTimeout(() => {
+		store.initLayer()
+	}, 600)
 })
 
 const setIndex = (target: number) => {

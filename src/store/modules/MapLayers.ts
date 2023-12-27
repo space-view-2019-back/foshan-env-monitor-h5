@@ -91,7 +91,7 @@ const AirLayers: LayerNode[] = [
 		key: 'NH3',
 		name: 'NH3',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai_sentinel2_20210119_L2A_extend_NH3_color/tiles/{z}/{x}/{y}.png',
-		active: false,
+		active: true,
 		layerType: 0,
 	},
 	{
@@ -307,6 +307,14 @@ export const MapLayersStore = defineStore('mapLayer', {
 	},
 	getters: {},
 	actions: {
+		initLayer() {
+			AirLayers.forEach((e) => {
+				if (e.active && e.url) {
+					e.layer = MapUtility.instance().addXyzLayer(e.url)
+					e.layer.set('name', e.name)
+				}
+			})
+		},
 		switchLayer(node: LayerNode) {
 			if (!node.active) {
 				if (node.url) {
@@ -322,6 +330,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 				}
 			}
 		},
+
 		/**
 		 *
 		 * @param layers

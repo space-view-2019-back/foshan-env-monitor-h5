@@ -1,7 +1,7 @@
 <template>
 	<div class="tool-bar">
 		<div class="atmosphereParams">
-			<FunctionBox align="center" title="参数" type="atmosphere">
+			<FunctionBox align="center" title="水质参数" type="atmosphere">
 				<Button
 					v-for="node in airLayers"
 					:active="node.active"

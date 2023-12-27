@@ -49,7 +49,7 @@ type PropsType = {
 }
 
 const props = withDefaults(defineProps<PropsType>(), {
-	data: [],
+	data: () => [],
 })
 
 const store = MapLayersStore()
@@ -70,22 +70,18 @@ const left = computed(() => {
 })
 watch([() => props.data], () => {
 	maxLength.value = props.data.length
-	// 这里设置第四个图层
-	setIndex(4 || maxLength.value - 1)
-	//设置完之后，设置水质参数图层，避免水质参数被覆盖
-	setTimeout(() => {
-		store.initLayer()
-	}, 600)
 })
 
-const setIndex = (target: number) => {
+const setIndex = (target: number, isFirst?: boolean) => {
 	if (target < 0 || Number.isNaN(target)) return
 	if (target > maxLength.value - 1) return
 	if (!itemWidth.value) getItemWidth()
 	dateIndex.value = target
 	toTarget()
 	Emits('changTime', props.data[dateIndex.value].label)
-	Bus.$emit('selectHistory', props.data[dateIndex.value].label)
+	if (!isFirst) {
+		Bus.$emit('selectHistory', props.data[dateIndex.value].label)
+	}
 }
 
 // 开始或暂停
@@ -168,7 +164,19 @@ const toTarget = () => {
 		}
 	}, 500)
 }
-
+Bus.$on('setIndex', (label: string) => {
+	// 首次渲染由Map组件决定渲染哪一个，这里不再执行selectHistory方法
+	const defaultIndex = props.data.findIndex((e) => e.label === label)
+	const target = defaultIndex > -1 ? defaultIndex : maxLength.value - 1
+	setIndex(target, true)
+	//设置完之后，设置水质参数图层，避免水质参数被覆盖
+	setTimeout(() => {
+		store.initLayer()
+	}, 600)
+})
+onUnmounted(() => {
+	Bus.$off('setIndex')
+})
 onMounted(() => {
 	hideDom()
 	getItemWidth()

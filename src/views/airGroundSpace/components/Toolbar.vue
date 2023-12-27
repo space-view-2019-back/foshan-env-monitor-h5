@@ -5,7 +5,6 @@
 				<Button
 					v-for="node in airLayers"
 					:active="node.active"
-					:disabled="node.disabled"
 					:key="node.id"
 					@click="switchLayer(node)"
 					>{{ node.name }}</Button
@@ -16,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, watch, nextTick } from 'vue'
+import { computed } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'

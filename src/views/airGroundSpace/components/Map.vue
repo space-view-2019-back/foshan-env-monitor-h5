@@ -29,25 +29,22 @@ async function initMap() {
 	await MapUtility.instance().addShade(true)
 
 	Bus.$emit('loadSelect')
-	Bus.$emit('selectHistory', '2021年1月19日' || timeList[timeList.length - 1].label)
-	console.log('map')
+	// 默认选中
+	setDefaultActiveTimeNode('2021年1月19日')
 
 	await MapUtility.instance().addQiandenghu()
 	await MapUtility.instance().addHuangdongjing()
 	MapUtility.instance().addLabels(points)
+}
 
-	// MapUtility.instance().MapControl?.on('moveend', (e) => {
-	// 	const zoom = e.map.getView().getZoom()!
-	// 	if (zoom < 11.6) {
-	// 		Bus.$emit('setPVCeilingStrokeWidth', 0.5)
-	// 	} else if (zoom >= 11.6 && zoom < 14.4) {
-	// 		Bus.$emit('setPVCeilingStrokeWidth', 0.8)
-	// 	} else if (zoom >= 14.4 && zoom < 16.2) {
-	// 		Bus.$emit('setPVCeilingStrokeWidth', 1.2)
-	// 	} else if (zoom >= 16.2) {
-	// 		Bus.$emit('setPVCeilingStrokeWidth', 1.8)
-	// 	}
-	// })
+/**
+ * 设置timeList的默认选中
+ */
+function setDefaultActiveTimeNode(label?: string) {
+	const node = timeList.find((item) => item.label === label)
+	const defaultNode = node || timeList[timeList.length - 1]
+	Bus.$emit('setIndex', defaultNode?.label)
+	Bus.$emit('selectHistory', defaultNode?.label)
 }
 
 onMounted(initMap)

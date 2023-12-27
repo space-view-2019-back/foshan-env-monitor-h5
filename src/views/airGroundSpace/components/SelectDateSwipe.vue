@@ -27,24 +27,17 @@
 
 <script lang="ts" setup>
 import { NSelect } from 'naive-ui'
-import { ref, toRaw, onUnmounted, watch } from 'vue'
+import { ref, toRaw, onUnmounted } from 'vue'
 import Bus from '@/utils/eventbus'
 import { swipeStroe } from '@/store/modules/swipeOption'
 import MapUtility from '@/utils/MapUtility'
 import { storeToRefs } from 'pinia'
-import Service from '@/service'
 import 'ol-ext/dist/ol-ext.min.css'
 import Swipe from 'ol-ext/control/Swipe'
 import { timeList } from '../hooks/const'
-import { wmsHost as host } from '@/service/request/config'
-import WebGLLayer from '@/map-ext/WebGLLayer'
-import { GeoJSON } from 'ol/format'
-import VectorSource from 'ol/source/Vector'
-import { routerStore as RouterStore } from '@/store/modules/router'
 
 const store = swipeStroe()
 const storeRef = storeToRefs(store)
-const routerStore = RouterStore()
 const visible = ref(false)
 
 function setVisible(pVisible: boolean) {
@@ -86,23 +79,8 @@ const showSwipeLayers = () => {
 		const layerName = element.layer?.get('name')
 		element.layer.setVisible(layerName == store.leftValue || layerName == store.rightVaue)
 	})
-	console.log(routerStore.currentView.id)
-	PVCeilingLayer.setVisible(
-		store.options[4].layer?.getVisible() && routerStore.currentView.id == '2'
-	)
 }
 
-const PVCeilingLayer = new WebGLLayer({
-	source: new VectorSource({
-		url: '/changes/industry.json',
-		format: new GeoJSON(),
-	}),
-})
-PVCeilingLayer.strokeColor = 'rgb(73, 207, 189)'
-PVCeilingLayer.strokeWidth = 0.5
-const setStrokeWidth = (width: number) => {
-	PVCeilingLayer.strokeWidth = width
-}
 function loadSelect() {
 	const list = timeList
 	store.options = []
@@ -128,8 +106,6 @@ function loadSelect() {
 		store.leftValue = list[list.length - 2].label
 		store.rightVaue = list[list.length - 1].label
 	}
-	const lyers = MapUtility.instance().MapControl?.getLayers()
-	lyers?.insertAt(lyers.getLength() - 2, PVCeilingLayer)
 }
 
 function addToSwipe() {
@@ -159,18 +135,12 @@ function selectHistory(label: string) {
 			store.options[i].layer.setVisible(store.options[i].value == label)
 		}
 	}
-	// const visibility = store.options[3].layer ? store.options[3].layer?.getVisible() : false
-	if (store.options.length > 2)
-		PVCeilingLayer.setVisible(
-			store.options[4].layer?.getVisible() && routerStore.currentView.id == '2'
-		)
 }
 Bus.$on('selectHistory', selectHistory)
 Bus.$on('swipe', addToSwipe)
 Bus.$on('removeSwipe', removeSwipe)
 Bus.$on('loadSelect', loadSelect)
 Bus.$on('SwipeDataVisible', setVisible)
-Bus.$on('setPVCeilingStrokeWidth', setStrokeWidth)
 onUnmounted(() => {
 	Bus.$off('selectHistory')
 	Bus.$off('swipe')
@@ -179,14 +149,6 @@ onUnmounted(() => {
 	Bus.$off('SwipeDataVisible')
 	Bus.$off('setPVCeilingStrokeWidth')
 })
-watch(
-	() => routerStore.currentView.id,
-	(newValue, oldValue) => {
-		PVCeilingLayer.setVisible(
-			store.options[4].layer?.getVisible() && routerStore.currentView.id == '2'
-		)
-	}
-)
 </script>
 <style lang="scss">
 .select-date-compare {

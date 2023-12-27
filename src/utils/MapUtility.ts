@@ -609,7 +609,7 @@ export default class MapUtility {
 						color: 'white',
 					}),
 					font: '14px 微软雅黑',
-					offsetY: -40,
+					offsetY: -20,
 					backgroundFill: new Fill({
 						color: 'rgb(71, 71, 71)',
 					}),

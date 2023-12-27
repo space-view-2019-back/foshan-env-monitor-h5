@@ -43,6 +43,7 @@ import { NDatePicker } from 'naive-ui'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
 import Bus from '@/utils/eventbus'
 import { MapLayersStore } from '@/store/modules/MapLayers'
+import threadUtil from '@/utils/threadUtil'
 
 type PropsType = {
 	data: getWaterTimeListModal[]
@@ -113,15 +114,6 @@ const showDatePicker = () => {
 		console.log(error)
 	}
 }
-// 隐藏dom元素
-const hideDom = () => {
-	const animationContainerAll = document.querySelectorAll(
-		'.cesium-viewer-animationContainer'
-	) as NodeList
-	animationContainerAll.forEach((node) => {
-		;(node as HTMLElement).style.display = 'none'
-	})
-}
 
 // 获取目前每个节点有多大
 const getItemWidth = () => {
@@ -133,32 +125,12 @@ const getItemWidth = () => {
 	}
 }
 
-const getDate = (time: string) => {
-	const timeArr = time.split('~')
-	if (timeArr.length) {
-		let str: string = ''
-		timeArr.forEach((item, index) => {
-			const times = item.split('-')
-			str += `${times[0]}年${times[1]}月 ${index ? '' : ' - '}`
-		})
-		return str
-	}
-	const times = time.split('-')
-	return `${times[0]}年${times[1]}月`
-}
-
 const toTarget = () => {
 	// 判断是否有滚动条
-	const line: HTMLElement = document.querySelector(`.time-line .line `) as HTMLElement
-
 	setTimeout(() => {
 		try {
-			const lineStyle = window.getComputedStyle(line)
-			const padding = parseInt(lineStyle.paddingLeft)
-			const compensate = props.data.length / 2 > dateIndex.value ? -padding : padding
-			const width = line.scrollWidth - line.clientWidth
-			let target = (width / props.data.length - 1) * dateIndex.value
-			line.scrollTo(target + (compensate / (props.data.length - 1)) * dateIndex.value, 0)
+			const targetElement = document.querySelector(`.item-${dateIndex.value}`)
+			targetElement?.scrollIntoView({ behavior: 'smooth', inline: 'center' })
 		} catch (error) {
 			toTarget()
 		}
@@ -178,13 +150,13 @@ onUnmounted(() => {
 	Bus.$off('setIndex')
 })
 onMounted(() => {
-	hideDom()
 	getItemWidth()
 	toTarget()
+})
 
-	setTimeout(() => {
-		console.log(itemWidth.value)
-	}, 1000)
+window.onresize = threadUtil.debounce(() => {
+	getItemWidth()
+	toTarget()
 })
 </script>
 

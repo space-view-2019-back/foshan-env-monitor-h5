@@ -2,6 +2,7 @@
 	<div class="air-ground-space">
 		<Header :title="title" index="AQI" value="16" />
 		<Map />
+		<ToolBar />
 		<CurrentWeather hideRouter />
 		<MonthBar :data="data" class="month-bar" />
 		<Foot />
@@ -19,6 +20,7 @@ import Foot from './components/foot.vue'
 import Map from './components/Map.vue'
 import SelectDateSwipe from './components/SelectDateSwipe.vue'
 import { timeList } from './hooks/const'
+import ToolBar from './components/Toolbar.vue'
 
 const title = '空天地智能监测技术赋能城市水体生态治理场景示范'
 const data = ref()

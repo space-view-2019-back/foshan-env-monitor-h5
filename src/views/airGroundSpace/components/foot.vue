@@ -5,12 +5,20 @@
 			<div class="btn" @click="changeCurtain" :class="{ active: btn2 }">拉帘对比</div>
 		</div>
 	</div>
+	<img :src="tempUrl" v-if="isShowLegend" alt="" />
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { ecologyStore } from '@/store/modules/ecology'
 import Bus from '@/utils/eventbus'
+import tempUrl from '@/assets/imagesWater/status/temp.png'
+import { MapLayersStore } from '@/store/modules/MapLayers'
+const store = MapLayersStore()
+
+const isShowLegend = computed(() => {
+	return store.airLayers.find((e) => e.active)
+})
 
 const ecology = ecologyStore()
 
@@ -82,5 +90,11 @@ const changeCurtain = () => {
 			background-image: url(@/assets/ecology/foot-button-active.png);
 		}
 	}
+}
+img {
+	position: absolute;
+	right: 2%;
+	bottom: 60px;
+	width: 300px;
 }
 </style>

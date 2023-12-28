@@ -318,7 +318,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 		switchLayer(node: LayerNode) {
 			if (!node.active) {
 				if (node.url) {
-					node.layer = MapUtility.instance().addXyzLayer(node.url)
+					node.layer = MapUtility.instance().addXyzLayer(node.url, 1)
 					node.layer.set('name', node.name)
 					node.active = true
 				}

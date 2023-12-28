@@ -1,5 +1,5 @@
 <template>
-	<div id="waht?" class="select-date-compare" v-show="visible">
+	<div id="waht?" class="select-date-compare" v-if="visible">
 		<n-select
 			v-model:value="storeRef.leftValue.value"
 			:options="storeRef.options.value"
@@ -11,7 +11,7 @@
 			class="my-select"
 		/>
 	</div>
-	<div id="waht?" class="select-date-compare-right" v-show="visible">
+	<div id="waht?" class="select-date-compare-right" v-if="visible">
 		<n-select
 			v-model:value="storeRef.rightVaue.value"
 			:options="storeRef.options.value"

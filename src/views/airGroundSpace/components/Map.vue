@@ -5,24 +5,12 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import 'ol/ol.css'
 import MapUtility from '@/utils/MapUtility'
 import Bus from '@/utils/eventbus'
-import { timeList } from '../hooks/const'
-
-const points = [
-	{
-		x: 113.14206855773032,
-		y: 23.0529126220878,
-		name: '千灯湖',
-	},
-	{
-		x: 113.02453345315254,
-		y: 23.140466476104663,
-		name: '黄洞径水库',
-	},
-]
+import { timeList, pointLabels } from '../hooks/const'
+import threadUtil from '@/utils/threadUtil'
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
@@ -34,7 +22,8 @@ async function initMap() {
 
 	await MapUtility.instance().addQiandenghu()
 	await MapUtility.instance().addHuangdongjing()
-	MapUtility.instance().addLabels(points)
+	await threadUtil.sleep(1000)
+	MapUtility.instance().addLabels(pointLabels)
 }
 
 /**
@@ -72,9 +61,6 @@ onUnmounted(() => {})
 		flex-direction: row-reverse;
 	}
 
-	// position: absolute;
-	// right: 10px;
-	// bottom: 10px;
 	z-index: 9999;
 }
 #layer-tip-div {

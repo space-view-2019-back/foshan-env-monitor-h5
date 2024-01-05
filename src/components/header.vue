@@ -93,7 +93,7 @@ onMounted(() => {
 	if (props.hideIndex) {
 		return
 	}
-	getLastPramNumber()
+	// getLastPramNumber()
 })
 
 const openCurveChart = () => {

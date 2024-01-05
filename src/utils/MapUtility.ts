@@ -33,6 +33,7 @@ import MapToGIF from './gif/MapToGIF'
 import gcj02Mecator from '@/utils/gcj02Proj'
 import { wmsHost as host } from '@/service/request/config'
 import { arcgisBasemap } from '@/Service/request/config'
+import { TRUE } from 'ol/functions'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
@@ -524,6 +525,39 @@ export default class MapUtility {
 		})
 	}
 
+	/**
+	 * 根究名称加载geojson
+	 */
+	public async addShadeByName(fileName: string) {
+		this.removeLayersByName('shade')
+		await Service.get({
+			url: `/${fileName}.json`,
+			baseURL: '',
+		}).then((json) => {
+			let features
+			try {
+				features = new GeoJSON().readFeatures(json.data)
+        console.log(features);
+        
+			} catch {
+				console.error('json字符串转换为Feature对象时出错！')
+			}
+			MapUtility.instance().draw(features, true)
+		})
+	}
+
+	/**
+	 * 根据名称删除图层
+	 */
+	public removeLayersByName(name: string) {
+		if (!name) return
+		this.MapControl!.getLayers().forEach((layer) => {
+			if (layer?.get('name') === name) {
+				this.MapControl!.removeLayer(layer)
+			}
+		})
+	}
+
 	public async addQiandenghu() {
 		await Service.get({
 			url: '/qiandenghu84.json',
@@ -684,7 +718,7 @@ export default class MapUtility {
 		return features
 	}
 
-	private draw(dataForMart: any) {
+	private draw(dataForMart: any, isZoomTo?: boolean) {
 		// 将data转换为feature
 		const dataPolygon = dataForMart as Feature<Polygon>[]
 		// 得到反转擦除后遮盖层数据
@@ -708,6 +742,17 @@ export default class MapUtility {
 		})
 		vecLayer.set('name', 'shade')
 		MapUtility.instance().MapControl?.addLayer(vecLayer)
+
+		// 判断是否需要缩放到图层
+		if (isZoomTo) {
+			const vectorSource = new VectorSource({
+				features: dataPolygon,
+			})
+			this.MapControl!.getView().fit(vectorSource.getExtent(), {
+				duration: 500,
+				padding: [100, 150, 130, 150],
+			})
+		}
 
 		function erase(geom: Feature<Polygon>[]) {
 			const polygonRing = fromExtent([-180, -90, 180, 90])

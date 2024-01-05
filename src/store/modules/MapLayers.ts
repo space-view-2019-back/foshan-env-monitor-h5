@@ -21,10 +21,10 @@ interface Layers {
 	mapType: number
 	currentAirNode?: LayerNode
 	keyObjectLayers: LayerNode[]
-	airLayers: LayerNode[]
+	waterLayers: LayerNode[]
+	regionLayers: LayerNode[]
 	//water
 	funcLayers: LayerNode[]
-	waterLayers: LayerNode[]
 	// regionLayer?: VectorLayer<VectorSource>
 	// sarroundingRegionLayer?: Layer
 	isPicLayerChecked: boolean
@@ -61,7 +61,7 @@ const KeyObjectLayers: LayerNode[] = [
 	},
 ]
 
-const AirLayers: LayerNode[] = [
+const WaterLayers: LayerNode[] = [
 	{
 		id: 0,
 		key: 'COD',
@@ -141,149 +141,27 @@ const FuncLayers: LayerNode[] = [
 		disabled: true,
 	},
 ]
-const WaterLayers: LayerNode[] = [
+
+const RegionLayers: LayerNode[] = [
 	{
 		id: 0,
-		key: 'WQI',
-		name: 'WQI',
+		key: 'fsregion',
+		name: '佛山市',
 		active: false,
-		layerType: 1,
-		hide: true,
 	},
 	{
 		id: 1,
-		key: 'CODMn',
-		name: 'CODMn',
-		active: false,
-		layerType: 1,
+		key: 'nanhaiqu',
+		name: '南海区',
+		layer: null,
+		active: true,
 	},
 	{
 		id: 2,
-		key: 'DO',
-		name: '溶解氧',
+		key: 'lishuizhen',
+		name: '里水镇',
+		layer: null,
 		active: false,
-		layerType: 1,
-	},
-	{
-		id: 3,
-		key: 'NH3N',
-		name: '氨氮',
-		active: false,
-		layerType: 1,
-	},
-	{
-		id: 4,
-		key: 'pH',
-		name: 'PH',
-		active: false,
-		layerType: 1,
-	},
-	{
-		id: 5,
-		key: 'BOD',
-		name: 'BOD5',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		id: 6,
-		key: 'COD',
-		name: 'COD',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		id: 7,
-		key: 'TP',
-		name: '总磷',
-		active: false,
-		layerType: 1,
-	},
-	{
-		id: 8,
-		key: 'TN',
-		name: '总氮',
-		active: false,
-		layerType: 1,
-	},
-	{
-		id: 9,
-		key: 'Conductivity',
-		name: '电导率',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		id: 10,
-		key: 'Turb',
-		name: '浊度',
-		active: false,
-		layerType: 1,
-	},
-	{
-		id: 11,
-		key: 'CHLA',
-		name: '叶绿素a',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		//蓝藻密度
-		id: 12,
-		key: 'Cyanobacteria',
-		name: '蓝藻密度',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		//有色溶解有机物
-		id: 13,
-		key: 'CDOM',
-		name: 'CDOM',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		//溶解有机碳
-		id: 14,
-		key: 'DOC',
-		name: 'DOC',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		//水色反演
-		id: 15,
-		key: 'Color',
-		name: '水色反演',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		//悬浮物浓度
-		id: 16,
-		key: 'Suspended',
-		name: '悬浮物',
-		active: false,
-		layerType: 1,
-		hide: true,
-	},
-	{
-		//透明度
-		id: 17,
-		key: 'Transparency',
-		name: '透明度',
-		active: false,
-		layerType: 1,
-		hide: true,
 	},
 ]
 
@@ -295,10 +173,10 @@ export const MapLayersStore = defineStore('mapLayer', {
 			mapType: 0, //0：相对值  1：绝对值  2：热点网格
 			// isShp: true,
 			keyObjectLayers: KeyObjectLayers,
-			airLayers: AirLayers,
-			funcLayers: FuncLayers,
 			waterLayers: WaterLayers,
-			currentAirNode: AirLayers[0],
+			regionLayers: RegionLayers,
+			funcLayers: FuncLayers,
+			currentAirNode: WaterLayers[0],
 			isPicLayerChecked: false,
 			generateGIF: false,
 			is3d: false,
@@ -308,27 +186,50 @@ export const MapLayersStore = defineStore('mapLayer', {
 	getters: {},
 	actions: {
 		initLayer() {
-			AirLayers.forEach((e) => {
-				if (e.active && e.url) {
-					e.layer = MapUtility.instance().addXyzLayer(e.url)
-					e.layer.set('name', e.name)
+			WaterLayers.forEach((e) => {
+				e.layer = MapUtility.instance().addXyzLayer(e.url!, 1)
+				e.layer.set('name', e.name)
+				e.layer.setVisible(false)
+				if (e.active) {
+					e.layer.setVisible(true)
 				}
 			})
 		},
-		switchLayer(node: LayerNode) {
-			if (!node.active) {
-				if (node.url) {
-					node.layer = MapUtility.instance().addXyzLayer(node.url, 1)
-					node.layer.set('name', node.name)
-					node.active = true
-				}
-			} else {
-				if (node.layer) {
-					MapUtility.instance().MapControl?.removeLayer(toRaw(node.layer))
-					node.layer = null
-					node.active = false
-				}
+		async initShade() {
+			const activeRegion = this.regionLayers.find((e) => e.active)
+			await MapUtility.instance().addShadeByName(activeRegion!.key)
+		},
+		async swithShadeLayer(node: LayerNode) {
+			if (node.active) {
+				// 删除蒙版
+				MapUtility.instance().removeLayersByName('shade')
+				node.active = false
+				return
 			}
+			node.active = !node.active
+			this.regionLayers.forEach((e) => {
+				if (e.id !== node.id) {
+					e.active = false
+				}
+			})
+			await MapUtility.instance().addShadeByName(node.key)
+		},
+		switchLayer(node: LayerNode) {
+			if (!node.layer) return
+			if (node.active) {
+				node.layer.setVisible(false)
+				node.active = false
+			} else {
+				node.layer.setVisible(true)
+				node.active = true
+			}
+
+			this.waterLayers.forEach((item) => {
+				if (item.active && item.layer && item.id !== node.id) {
+					item.active = false
+					item.layer.setVisible(false)
+				}
+			})
 		},
 
 		/**
@@ -597,9 +498,9 @@ export const MapLayersStore = defineStore('mapLayer', {
 		},
 		// 赋排序值
 		setAirLayers(options: string[]) {
-			this.airLayers = options.map((item, index) => {
+			this.waterLayers = options.map((item, index) => {
 				let currentLayer: any
-				this.airLayers.some((Layer) => {
+				this.waterLayers.some((Layer) => {
 					if (Layer.key === item) {
 						currentLayer = { ...Layer, odr: index }
 					}

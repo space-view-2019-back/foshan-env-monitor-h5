@@ -17,7 +17,7 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 const store = MapLayersStore()
 
 const isShowLegend = computed(() => {
-	return store.airLayers.find((e) => e.active)
+	return store.waterLayers.find((e) => e.active)
 })
 
 const ecology = ecologyStore()
@@ -31,7 +31,6 @@ const changeImage = () => {
 	ecology.setShowImage(true)
 	ecology.setOpen(true)
 
-	//
 	Bus.$emit('removeSwipe')
 	Bus.$emit('SwipeDataVisible', false)
 }

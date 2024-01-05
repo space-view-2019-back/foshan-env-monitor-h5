@@ -1,12 +1,23 @@
 <template>
 	<div class="tool-bar">
-		<div class="atmosphereParams">
+		<div class="atmosphereParams tool-bar-item">
 			<FunctionBox align="center" title="水质参数" type="atmosphere">
 				<Button
-					v-for="node in airLayers"
+					v-for="node in waterLayers"
 					:active="node.active"
 					:key="node.id"
 					@click="switchLayer(node)"
+					>{{ node.name }}</Button
+				>
+			</FunctionBox>
+		</div>
+		<div class="shadeLayers tool-bar-item">
+			<FunctionBox align="center" type="atmosphere">
+				<Button
+					v-for="node in regionLayers"
+					:active="node.active"
+					:key="node.id"
+					@click="swithShadeLayer(node)"
 					>{{ node.name }}</Button
 				>
 			</FunctionBox>
@@ -22,10 +33,15 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 
 const store = MapLayersStore()
 
-const airLayers = computed(() => store.airLayers)
+const waterLayers = computed(() => store.waterLayers)
+const regionLayers = computed(() => store.regionLayers)
 
 const switchLayer = (node: LayerNode) => {
 	store.switchLayer(node)
+}
+
+const swithShadeLayer = (node: LayerNode) => {
+	store.swithShadeLayer(node)
 }
 </script>
 
@@ -49,11 +65,9 @@ const switchLayer = (node: LayerNode) => {
 		border-radius: 10px;
 	}
 }
-
-.atmosphereParams {
+.tool-bar-item {
 	margin-top: 13px;
 	width: 100%;
-	height: 341px;
 	.function-box {
 		background-image: url(@/assets/images/atmosphereParams.png);
 		::v-deep .content {
@@ -63,6 +77,16 @@ const switchLayer = (node: LayerNode) => {
 				font-size: 12px;
 			}
 		}
+	}
+}
+
+.atmosphereParams {
+	height: 341px;
+}
+.shadeLayers {
+	height: 146px;
+	.function-box {
+		background-image: url(@/assets/images/atmosphere-small.png);
 	}
 }
 </style>

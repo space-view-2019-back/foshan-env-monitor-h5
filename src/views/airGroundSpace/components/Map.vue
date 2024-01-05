@@ -11,10 +11,14 @@ import MapUtility from '@/utils/MapUtility'
 import Bus from '@/utils/eventbus'
 import { timeList, pointLabels } from '../hooks/const'
 import threadUtil from '@/utils/threadUtil'
+import { MapLayersStore } from '@/store/modules/MapLayers'
+
+const store = MapLayersStore()
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
-	await MapUtility.instance().addShade(true)
+	await store.initShade()
+
 
 	Bus.$emit('loadSelect')
 	// 默认选中

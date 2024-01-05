@@ -39,16 +39,16 @@ export default {
 		const user = userStore()
 		const router = useRouter()
 
-		watch(
-			() => router.currentRoute.value,
-			(n: any) => {
-				const hash = location.hash
-				if (hash.indexOf('/login') === -1 && !user.userInfo.nickname) {
-					user.getUserInfo()
-				}
-			},
-			{ immediate: true }
-		)
+		// watch(
+		// 	() => router.currentRoute.value,
+		// 	(n: any) => {
+		// 		const hash = location.hash
+		// 		if (hash.indexOf('/login') === -1 && !user.userInfo.nickname) {
+		// 			user.getUserInfo()
+		// 		}
+		// 	},
+		// 	{ immediate: true }
+		// )
 
 		onBeforeMount(async () => {})
 

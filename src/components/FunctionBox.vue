@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import { defineProps, withDefaults } from 'vue'
+import {  withDefaults } from 'vue'
 import { useMessage } from 'naive-ui'
 
 type PropsType = {

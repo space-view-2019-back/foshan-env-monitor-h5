@@ -33,7 +33,7 @@ import {
 	onMounted,
 	ref,
 	onUnmounted,
-	defineProps,
+	
 	withDefaults,
 	computed,
 	watch,

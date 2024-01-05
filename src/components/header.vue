@@ -30,7 +30,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, defineProps, withDefaults, onUnmounted } from 'vue'
+import { ref, onMounted, withDefaults, onUnmounted } from 'vue'
 import { getCurveChartApi } from '@/api/atmosphere/chart'
 import EvenBus from '@/utils/eventbus'
 import { userStore } from '@/store/modules/user'

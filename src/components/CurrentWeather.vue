@@ -28,7 +28,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, defineProps, withDefaults } from 'vue'
+import { ref, onMounted, onUnmounted, withDefaults } from 'vue'
 import { getWeatherInfo } from '@/api/atmosphere/index'
 import Select from '@/components/Select.vue'
 import { routerStore } from '@/store/modules/router'

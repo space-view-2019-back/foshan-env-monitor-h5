@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import { withDefaults, defineProps, ref, watch, nextTick, onMounted } from 'vue'
+import { withDefaults,  ref, watch, nextTick, onMounted } from 'vue'
 import { NTooltip } from 'naive-ui'
 
 type PropsType = {

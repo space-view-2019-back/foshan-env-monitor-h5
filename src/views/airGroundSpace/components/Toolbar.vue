@@ -70,7 +70,7 @@ const swithShadeLayer = (node: LayerNode) => {
 	width: 100%;
 	.function-box {
 		background-image: url(@/assets/images/atmosphereParams.png);
-		::v-deep .content {
+		:deep(.content) {
 			padding-top: 0px;
 			button {
 				margin-bottom: 10px;

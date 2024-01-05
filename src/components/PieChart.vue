@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, defineProps, withDefaults, watch, nextTick, computed } from 'vue'
+import { onMounted,  withDefaults, watch, nextTick, computed } from 'vue'
 import * as echarts from 'echarts'
 import { waterStore } from '@/store/modules/water'
 

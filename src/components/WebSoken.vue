@@ -3,7 +3,7 @@
 </template>
 
 <script lang="ts" setup>
-import { defineProps, ref, onUnmounted, reactive } from 'vue'
+import {  ref, onUnmounted, reactive } from 'vue'
 
 import pako from 'pako'
 import { getToken } from '@/utils/auth/index'

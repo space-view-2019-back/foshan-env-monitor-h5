@@ -27,7 +27,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, defineProps, withDefaults, defineEmits, ref, watch } from 'vue'
+import { onMounted,  withDefaults, defineEmits, ref, watch } from 'vue'
 import { asyncData } from '@/store/modules/asyncData'
 import { NSelect, NSpace, NIcon } from 'naive-ui'
 

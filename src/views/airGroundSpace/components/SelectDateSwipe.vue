@@ -87,7 +87,8 @@ function loadSelect() {
 	for (let i = 0; i < list.length; i++) {
 		let layer
 		if (list[i].url) {
-			layer = MapUtility.instance().addXyzLayer(list[i].url!, 2)
+      // 所有图层放到shade下面
+			layer = MapUtility.instance().addXyzLayer(list[i].url!, 1)
 		} else {
 			// layer = MapUtility.instance().addWmsLayer({
 			// 	host,

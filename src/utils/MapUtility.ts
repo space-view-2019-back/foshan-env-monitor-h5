@@ -29,11 +29,7 @@ import { commonStore } from '@/store/modules/common'
 import CommonUtil from './common'
 import markerIcon from '@/assets/images/local.png'
 import { gcj02towgs84 } from './Gc02toWGS84'
-import MapToGIF from './gif/MapToGIF'
 import gcj02Mecator from '@/utils/gcj02Proj'
-import { wmsHost as host } from '@/service/request/config'
-import { arcgisBasemap } from '@/Service/request/config'
-import { TRUE } from 'ol/functions'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
@@ -112,7 +108,6 @@ export default class MapUtility {
 	private markerLayer: VectorLayer<VectorSource> | undefined
 	public airClickFunc: any
 
-	public MapToGIF: MapToGIF | undefined
 	private Dispose() {
 		if (this.MapControl) {
 			const allLayers = this.MapControl.getAllLayers()
@@ -188,7 +183,7 @@ export default class MapUtility {
 				preload: Infinity,
 			})
 		)
-		await this.addRegion()
+		// await this.addRegion()
 		// await this.addShade()
 		// this.addWmsLayer({
 		// 	host,
@@ -204,6 +199,7 @@ export default class MapUtility {
 	 * @returns return the layer added
 	 */
 	public addWmsLayer(option: AddLayerOptions): Layer {
+		console.log(option)
 		option.format = option.format ? option.format : 'PNG'
 		const wmsLayer = new CanvasTile({
 			source: new TileWMS({
@@ -537,8 +533,7 @@ export default class MapUtility {
 			let features
 			try {
 				features = new GeoJSON().readFeatures(json.data)
-        console.log(features);
-        
+				console.log(features)
 			} catch {
 				console.error('json字符串转换为Feature对象时出错！')
 			}
@@ -586,7 +581,12 @@ export default class MapUtility {
 					}),
 				}),
 			})
-			MapUtility.instance().MapControl?.addLayer(vectorLayer)
+			// MapUtility.instance().MapControl?.addLayer(vectorLayer)
+			// 插入到蒙版下面一层
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - 1,
+				vectorLayer
+			)
 		})
 	}
 	public async addHuangdongjing() {
@@ -617,7 +617,41 @@ export default class MapUtility {
 					}),
 				}),
 			})
-			MapUtility.instance().MapControl?.addLayer(vectorLayer)
+			// MapUtility.instance().MapControl?.addLayer(vectorLayer)
+			// 插入到蒙版下面一层
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - 1,
+				vectorLayer
+			)
+		})
+	}
+	public async addLishuizhenRevier() {
+		await Service.get({
+			url: '/lishui_river.json',
+			baseURL: '',
+		}).then((json) => {
+			const features = new GeoJSON().readFeatures(json.data)
+			const vectorLayer = new VectorLayer({
+				source: new VectorSource({
+					features,
+				}),
+				style: new Style({
+					fill: new Fill({
+						color: 'rgba(68,141,242,0.7)',
+					}),
+					stroke: new Stroke({
+						color: 'rgba(68,141,242,1)',
+						width: 1,
+					}),
+				}),
+			})
+			vectorLayer.set('name', 'river')
+			// MapUtility.instance().MapControl?.addLayer(vectorLayer)
+			// 插入到蒙版下面一层
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - 1,
+				vectorLayer
+			)
 		})
 	}
 
@@ -629,7 +663,12 @@ export default class MapUtility {
 				}),
 			})
 			this.markerLayer.set('name', 'markers')
-			MapUtility.instance().MapControl?.addLayer(this.markerLayer)
+			// MapUtility.instance().MapControl?.addLayer(this.markerLayer)
+			// 插入到蒙版下面一层
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - 1,
+				this.markerLayer
+			)
 		}
 		arr.forEach((point) => {
 			const style = new Style({

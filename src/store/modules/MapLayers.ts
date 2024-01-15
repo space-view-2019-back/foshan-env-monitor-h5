@@ -75,6 +75,8 @@ const WaterLayers: LayerNode[] = [
 		key: 'Chl',
 		name: 'Chl',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai_sentinel2_20210119_L2A_extend_Chlorophyll_a_color/tiles/{z}/{x}/{y}.png',
+		// url: '/FOSHAN_WATER',
+		// layerName: 'FOSHAN_WATER:nanhai_sentinel2_20210119_L2A_extend_Chlorophyll_a_color',
 		active: false,
 		layerType: 0,
 	},
@@ -187,7 +189,16 @@ export const MapLayersStore = defineStore('mapLayer', {
 	actions: {
 		initLayer() {
 			WaterLayers.forEach((e) => {
-				e.layer = MapUtility.instance().addXyzLayer(e.url!, 1)
+				if (e.url?.includes('FOSHAN_WATER')) {
+					e.layer = MapUtility.instance().addWmsLayer({
+						host: e.url,
+						styles: e.layerName,
+						layerName: e.layerName!,
+						index: 1,
+					})
+				} else {
+					e.layer = MapUtility.instance().addXyzLayer(e.url!, 1)
+				}
 				e.layer.set('name', e.name)
 				e.layer.setVisible(false)
 				if (e.active) {

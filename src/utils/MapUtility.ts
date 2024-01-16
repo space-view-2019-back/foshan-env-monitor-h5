@@ -17,7 +17,7 @@ import stationLevel5 from '../assets/images/station-l5.svg'
 import stationLevel6 from '../assets/images/station-l6.svg'
 import sectionIcon from '../assets/imagesWater/section.png'
 import autoSectionIcon from '../assets/imagesWater/section_auto.png'
-import { Extent, getTopLeft } from 'ol/extent'
+import { Extent, boundingExtent, extend, getTopLeft } from 'ol/extent'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
 import pakoUtil from '@/utils/pakoUtil.js'
 import { getAirStations, getRiverSections } from '@/api/atmosphere/station'
@@ -30,6 +30,7 @@ import CommonUtil from './common'
 import markerIcon from '@/assets/images/local.png'
 import { gcj02towgs84 } from './Gc02toWGS84'
 import gcj02Mecator from '@/utils/gcj02Proj'
+import { Coordinate } from 'ol/coordinate'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
@@ -106,6 +107,7 @@ export default class MapUtility {
 	public regionLayer: VectorLayer<VectorSource> | undefined
 	public saroundingRegionLayer: VectorLayer<VectorSource> | undefined
 	private markerLayer: VectorLayer<VectorSource> | undefined
+	private markerBuoLayer: VectorLayer<VectorSource> | undefined
 	public airClickFunc: any
 
 	private Dispose() {
@@ -199,7 +201,6 @@ export default class MapUtility {
 	 * @returns return the layer added
 	 */
 	public addWmsLayer(option: AddLayerOptions): Layer {
-		console.log(option)
 		option.format = option.format ? option.format : 'PNG'
 		const wmsLayer = new CanvasTile({
 			source: new TileWMS({
@@ -533,7 +534,6 @@ export default class MapUtility {
 			let features
 			try {
 				features = new GeoJSON().readFeatures(json.data)
-				console.log(features)
 			} catch {
 				console.error('json字符串转换为Feature对象时出错！')
 			}
@@ -637,7 +637,7 @@ export default class MapUtility {
 				}),
 				style: new Style({
 					fill: new Fill({
-						color: 'rgba(68,141,242,0.7)',
+						color: 'rgba(68,141,242,0.2)',
 					}),
 					stroke: new Stroke({
 						color: 'rgba(68,141,242,1)',
@@ -693,6 +693,54 @@ export default class MapUtility {
 			this.markerLayer!.getSource()?.addFeature(feature)
 			feature.setStyle(style)
 		})
+	}
+
+	public addBuoLabels(
+		arr: Label[],
+		options?: {
+			layerName: string
+			markerIcon: string
+		}
+	) {
+		if (!this.markerBuoLayer) {
+			this.markerBuoLayer = new VectorLayer({
+				source: new VectorSource({
+					wrapX: false,
+				}),
+			})
+			this.markerBuoLayer.set('name', '浮标')
+			// 插入到蒙版下面一层
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - 1,
+				this.markerBuoLayer
+			)
+		}
+		arr.forEach((point) => {
+			const style = new Style({
+				image: new Icon({
+					src: options?.markerIcon || markerIcon,
+					scale: 0.3,
+				}),
+				text: new Text({
+					text: point.name,
+					fill: new Fill({
+						color: 'white',
+					}),
+					font: '14px 微软雅黑',
+					offsetY: -20,
+					backgroundFill: new Fill({
+						color: 'rgb(71, 71, 71)',
+					}),
+					overflow: true,
+				}),
+			})
+			const feature = new Feature(new Point([point.x, point.y]))
+			this.markerBuoLayer!.getSource()?.addFeature(feature)
+			feature.setStyle(style)
+		})
+	}
+	public clearBuoLabels() {
+		this.markerBuoLayer?.getSource()?.clear()
 	}
 
 	public async addMicrostation(pstyle?: StyleLike, circle?: boolean, layer?: any): Promise<any> {
@@ -869,6 +917,19 @@ export default class MapUtility {
 				},
 			})
 		}
+	}
+	// 缩放至多点
+	public zoomToPoints(points: Coordinate[]) {
+		const extent = boundingExtent(points)
+		if (!extent.every(Number.isFinite)) {
+			throw new Error('Invalid coordinates')
+		}
+		// 扩展边界框以确保所有点都可见
+		extend(extent, extent)
+		this.MapControl?.getView().fit(extent, {
+			padding: [50, 50, 50, 50], // 可选的填充
+			duration: 500, // 可选的动画持续时间（毫秒）
+		})
 	}
 	private flashFeature(feature: Feature, nameProperty: string) {
 		// let stylePolyline: any = feature.getStyle()

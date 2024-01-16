@@ -17,7 +17,7 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 const store = MapLayersStore()
 
 const isShowLegend = computed(() => {
-	return store.waterLayers.find((e) => e.active)
+	return store.waterLayersMap[store.defaultWaterTime].find((e) => e.active)
 })
 
 const ecology = ecologyStore()

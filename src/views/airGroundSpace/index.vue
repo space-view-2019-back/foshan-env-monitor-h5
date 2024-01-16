@@ -4,10 +4,10 @@
 		<Map />
 		<ToolBar />
 		<CurrentWeather hideRouter />
-		<MonthBar :data="data" class="month-bar" />
+		<MonthBar :data="data" class="month-bar" v-show="!isSwipe" />
 		<Foot />
 
-		<SelectDateSwipe />
+		<SelectDateSwipe v-model="isSwipe" />
 	</div>
 </template>
 
@@ -23,6 +23,8 @@ import { timeList } from './hooks/const'
 import ToolBar from './components/Toolbar.vue'
 
 const title = '空天地智能监测技术赋能城市水体生态治理场景示范'
+const isSwipe = ref<boolean>(false) // true-拉帘
+
 const data = ref()
 onMounted(() => {
 	data.value = timeList

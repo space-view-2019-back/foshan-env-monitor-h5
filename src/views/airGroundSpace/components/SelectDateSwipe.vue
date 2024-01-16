@@ -1,5 +1,5 @@
 <template>
-	<div id="waht?" class="select-date-compare" v-if="visible">
+	<div id="waht?" class="select-date-compare" v-if="isSwipe">
 		<n-select
 			v-model:value="storeRef.leftValue.value"
 			:options="storeRef.options.value"
@@ -11,7 +11,7 @@
 			class="my-select"
 		/>
 	</div>
-	<div id="waht?" class="select-date-compare-right" v-if="visible">
+	<div id="waht?" class="select-date-compare-right" v-if="isSwipe">
 		<n-select
 			v-model:value="storeRef.rightVaue.value"
 			:options="storeRef.options.value"
@@ -27,7 +27,7 @@
 
 <script lang="ts" setup>
 import { NSelect } from 'naive-ui'
-import { ref, toRaw, onUnmounted } from 'vue'
+import { toRaw, onUnmounted, defineModel } from 'vue'
 import Bus from '@/utils/eventbus'
 import { swipeStroe } from '@/store/modules/swipeOption'
 import MapUtility from '@/utils/MapUtility'
@@ -38,10 +38,10 @@ import { timeList } from '../hooks/const'
 
 const store = swipeStroe()
 const storeRef = storeToRefs(store)
-const visible = ref(false)
+const isSwipe = defineModel<boolean>()
 
 function setVisible(pVisible: boolean) {
-	visible.value = pVisible
+	isSwipe.value = pVisible
 }
 function handleUpdateValue(value: string, option: swipeOptionNode, right: boolean) {
 	console.log(option.layer)
@@ -60,7 +60,7 @@ function handleUpdateValue(value: string, option: swipeOptionNode, right: boolea
 const setSwipeFromChange = (data: any) => {
 	store.leftValue = store.options[data.leftIndex].value
 	store.rightVaue = store.options[data.rightIndex].value
-	if (!visible.value) {
+	if (!isSwipe.value) {
 		return
 	}
 	const l = toRaw(store.options[data.leftIndex].layer)
@@ -87,7 +87,7 @@ function loadSelect() {
 	for (let i = 0; i < list.length; i++) {
 		let layer
 		if (list[i].url) {
-      // 所有图层放到shade下面
+			// 所有图层放到shade下面
 			layer = MapUtility.instance().addXyzLayer(list[i].url!, 1)
 		} else {
 			// layer = MapUtility.instance().addWmsLayer({

@@ -1,5 +1,23 @@
 <template>
 	<div class="tool-bar">
+		<div class="region tool-bar-item">
+			<FunctionBox>
+				<div class="switch">
+					<SystemCheckBox
+						v-for="item in store.pointLayers"
+						:key="item.name"
+						:active="item.active"
+						@click="changePointLayer(item)"
+						>{{ item.name }}</SystemCheckBox
+					>
+				</div>
+			</FunctionBox>
+		</div>
+		<div class="date-select">
+			<Select :options="waterLayerOptions" :value="currentTime" @change="changeDate">
+				水质日期选择
+			</Select>
+		</div>
 		<div class="atmosphereParams tool-bar-item">
 			<FunctionBox align="center" title="水质参数" type="atmosphere">
 				<Button
@@ -12,7 +30,7 @@
 			</FunctionBox>
 		</div>
 		<div class="shadeLayers tool-bar-item">
-			<FunctionBox align="center" type="atmosphere">
+			<FunctionBox align="center" title="蒙版" type="atmosphere">
 				<Button
 					v-for="node in regionLayers"
 					:active="node.active"
@@ -30,10 +48,34 @@ import { computed } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
+import Select from '@/components/Select.vue'
+import SystemCheckBox from '@/components/SystemCheckBox.vue'
+import { buoyDataList } from '@/api/waterEnv/index'
+import MapUtility from '@/utils/MapUtility'
+import markerIconUrl from '@/assets/imagesWater/buoy0.png'
 
 const store = MapLayersStore()
 
-const waterLayers = computed(() => store.waterLayers)
+// 水质可选列表
+const waterLayerOptions = computed(() => {
+	return Object.keys(store.waterLayersMap).map((item) => {
+		return { label: formatDate(item), value: item }
+	})
+})
+
+// formatDate
+const formatDate = (date: string) => {
+	return `${date.slice(0, 4)}年${date.slice(4, 6)}月${date.slice(6, 8)}日`
+}
+
+const currentTime = computed(() => store.defaultWaterTime)
+const changeDate = (value: string) => {
+	store.changeWaterTime(value)
+}
+
+const waterLayers = computed(() => {
+	return store.waterLayersMap[store.defaultWaterTime]
+})
 const regionLayers = computed(() => store.regionLayers)
 
 const switchLayer = (node: LayerNode) => {
@@ -42,6 +84,37 @@ const switchLayer = (node: LayerNode) => {
 
 const swithShadeLayer = (node: LayerNode) => {
 	store.swithShadeLayer(node)
+}
+
+const changePointLayer = async (node: LayerNode) => {
+	if (node.active) {
+		MapUtility.instance().clearBuoLabels()
+		node.active = false
+	} else {
+		const res = await buoyDataList({
+			current: 1,
+			pages: 10,
+		})
+		if (res.data?.success) {
+			const points = (res.data.info.records || []).map((e) => {
+				return {
+					x: e.longitude,
+					y: e.latitude,
+					name: '',
+				}
+			})
+			MapUtility.instance().addBuoLabels(points, {
+				layerName: '浮标',
+				markerIcon: markerIconUrl,
+			})
+			node.active = true
+			// 缩放至浮标
+			MapUtility.instance().zoomToPoints(points.map((e) => [e.x, e.y]))
+		}
+	}
+	// setTimeout(() => {
+	// 	console.log(MapUtility.instance().MapControl?.getLayers())
+	// }, 2000)
 }
 </script>
 
@@ -64,9 +137,52 @@ const swithShadeLayer = (node: LayerNode) => {
 	&::-webkit-scrollbar-thumb {
 		border-radius: 10px;
 	}
+	:deep(.NSelect) {
+		color: #00e6ff;
+		transform: scale(0.9);
+	}
+}
+.region {
+	width: 100%;
+	height: 48px;
+	padding-top: 5px;
+	font-size: 12px;
+	.switch {
+		padding: 0 5px;
+		.check-box {
+			margin-top: 5px;
+			.check {
+				margin-right: 5px;
+			}
+			::v-deep(.text) {
+				text-align: center;
+			}
+		}
+
+		::v-deep(.n-checkbox-box-wrapper) {
+			width: 16px;
+			height: 14px;
+			.n-checkbox-box {
+				width: 14px;
+				height: 14px;
+				border-radius: 3px;
+			}
+		}
+		::v-deep(.n-checkbox__label) {
+			flex: 1;
+			display: inline-block;
+			text-align: center;
+			padding: 0 !important;
+			height: 14px;
+			line-height: 14px;
+		}
+	}
+	span {
+		margin-left: 5px;
+	}
 }
 .tool-bar-item {
-	margin-top: 13px;
+	margin-bottom: 13px;
 	width: 100%;
 	.function-box {
 		background-image: url(@/assets/images/atmosphereParams.png);
@@ -82,9 +198,10 @@ const swithShadeLayer = (node: LayerNode) => {
 
 .atmosphereParams {
 	height: 341px;
+	margin-top: 2px;
 }
 .shadeLayers {
-	height: 146px;
+	height: 176px;
 	.function-box {
 		background-image: url(@/assets/images/atmosphere-small.png);
 	}

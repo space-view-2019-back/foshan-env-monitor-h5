@@ -22,14 +22,14 @@ async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await store.initShade()
 	Bus.$emit('loadSelect')
-	// 默认选中
+	// 从序列中选中一个默认时间
 	setDefaultActiveTimeNode('2021年1月19日')
 	await threadUtil.sleep(1000)
 	await MapUtility.instance().addQiandenghu()
 	await MapUtility.instance().addHuangdongjing()
 	await MapUtility.instance().addLishuizhenRevier()
 	MapUtility.instance().addLabels(pointLabels)
-	console.log(MapUtility.instance().MapControl?.getLayers())
+	// console.log(MapUtility.instance().MapControl?.getLayers())
 }
 
 /**

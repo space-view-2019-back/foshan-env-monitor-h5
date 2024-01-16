@@ -5,7 +5,14 @@ import { visualizer } from 'rollup-plugin-visualizer'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-	plugins: [vue(), visualizer({ open: true, brotliSize: true, filename: 'report.html' })],
+	plugins: [
+		vue({
+			script: {
+				defineModel: true,
+			},
+		}),
+		visualizer({ open: true, brotliSize: true, filename: 'report.html' }),
+	],
 	server: {
 		host: '0.0.0.0',
 		https: false,
@@ -17,22 +24,15 @@ export default defineConfig({
 			//     rewrite: (path) => path.replace(/^\/baseApi/, ''),
 			//   },
 			'/eepfs': {
-				// target: 'http://116.205.233.38:9092/',
-				target: 'http://10.67.206.5:8064/',
+				target: 'http://116.205.233.38:8002/',
 				changeOrigin: true,
-				rewrite: (path) => path.replace(/^\/eepfs/, ''),
-			},
-			'/geoserver': {
-				target: 'http://124.70.208.204/',
-				changeOrigin: true,
+				// rewrite: (path) => path.replace(/^\/eepfs/, ''),
 			},
 			'/arcgis': {
 				target: 'http://map.geoq.cn/',
 				changeOrigin: true,
 			},
-			// '/wms': 'http://localhost:8080/geoserver',
-			// '/wms': 'http://tileserver.qxsjcloud.com/geoserver',
-			'/FOSHAN_WATER': 'http://tileserver.qxsjcloud.com/geoserver/FOSHAN_WATER/wms',
+			'/water-api': 'http://116.205.233.38:8080/geoserver/foshan/wms',
 			'/api': 'http://qijiang.gisfinal.com/',
 		},
 	},

@@ -637,7 +637,7 @@ export default class MapUtility {
 				}),
 				style: new Style({
 					fill: new Fill({
-						color: 'rgba(68,141,242,0.2)',
+						color: 'rgba(68,141,242,0.1)',
 					}),
 					stroke: new Stroke({
 						color: 'rgba(68,141,242,1)',

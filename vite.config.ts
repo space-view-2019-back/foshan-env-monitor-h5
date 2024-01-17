@@ -32,7 +32,7 @@ export default defineConfig({
 				target: 'http://map.geoq.cn/',
 				changeOrigin: true,
 			},
-			'/water-api': 'http://116.205.233.38:8080/geoserver/foshan/wms',
+			// '/wms': 'http://116.205.233.38:8080/geoserver/foshan/wms',
 			'/api': 'http://qijiang.gisfinal.com/',
 		},
 	},

@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
@@ -53,7 +53,7 @@ import SystemCheckBox from '@/components/SystemCheckBox.vue'
 import { buoyDataList } from '@/api/waterEnv/index'
 import MapUtility from '@/utils/MapUtility'
 import markerIconUrl from '@/assets/imagesWater/buoy0.png'
-
+import threadUtil from '@/utils/threadUtil'
 const store = MapLayersStore()
 
 // 水质可选列表
@@ -86,35 +86,64 @@ const swithShadeLayer = (node: LayerNode) => {
 	store.swithShadeLayer(node)
 }
 
+// 记录浮标数据
+const isBuoyOpen = ref(false)
 const changePointLayer = async (node: LayerNode) => {
 	if (node.active) {
 		MapUtility.instance().clearBuoLabels()
 		node.active = false
+		isBuoyOpen.value = false
 	} else {
-		const res = await buoyDataList({
-			current: 1,
-			pages: 10,
-		})
-		if (res.data?.success) {
-			const points = (res.data.info.records || []).map((e) => {
-				return {
-					x: e.longitude,
-					y: e.latitude,
-					name: '',
-				}
-			})
+		const points = await getBuoyData()
+		if (points) {
 			MapUtility.instance().addBuoLabels(points, {
 				layerName: '浮标',
 				markerIcon: markerIconUrl,
 			})
 			node.active = true
+			isBuoyOpen.value = true
 			// 缩放至浮标
 			MapUtility.instance().zoomToPoints(points.map((e) => [e.x, e.y]))
 		}
+		// 开启自动监测
+		updateBuoyData()
 	}
 	// setTimeout(() => {
 	// 	console.log(MapUtility.instance().MapControl?.getLayers())
 	// }, 2000)
+}
+
+const getBuoyData = async () => {
+	const res = await buoyDataList({
+		current: 1,
+		pages: 10,
+	})
+	if (res.data?.success) {
+		const points = (res.data.info.records || []).map((e) => {
+			return {
+				x: e.longitude,
+				y: e.latitude,
+				name: '',
+			}
+		})
+		return points
+	}
+}
+
+const updateBuoyData = async () => {
+	while (true) {
+		if (!isBuoyOpen.value) {
+			break
+		}
+		await threadUtil.sleep(1000 * 60)
+		const points = await getBuoyData()
+		if (points && isBuoyOpen.value) {
+			MapUtility.instance().addBuoLabels(points, {
+				layerName: '浮标',
+				markerIcon: markerIconUrl,
+			})
+		}
+	}
 }
 </script>
 

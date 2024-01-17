@@ -23,10 +23,10 @@ export default defineConfig({
 			//     changeOrigin: true,
 			//     rewrite: (path) => path.replace(/^\/baseApi/, ''),
 			//   },
-			'/eepfs': {
-				target: 'http://116.205.233.38:8002/',
+			'/bd': {
+				target: 'http://116.205.233.38:7022/bd/',
 				changeOrigin: true,
-				// rewrite: (path) => path.replace(/^\/eepfs/, ''),
+				rewrite: (path) => path.replace(/^\/bd/, ''),
 			},
 			'/arcgis': {
 				target: 'http://map.geoq.cn/',

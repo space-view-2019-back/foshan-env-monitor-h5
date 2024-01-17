@@ -674,14 +674,14 @@ export default class MapUtility {
 			const style = new Style({
 				image: new Icon({
 					src: markerIcon,
-					scale: 0.3,
+					scale: 0.25,
 				}),
 				text: new Text({
 					text: point.name,
 					fill: new Fill({
 						color: 'white',
 					}),
-					font: '14px 微软雅黑',
+					font: '12px 微软雅黑',
 					offsetY: -20,
 					backgroundFill: new Fill({
 						color: 'rgb(71, 71, 71)',

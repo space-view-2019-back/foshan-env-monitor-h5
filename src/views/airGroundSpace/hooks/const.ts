@@ -135,7 +135,7 @@ export const waterLayersMap: Record<string, LayerNode[]> = {
 		name: item.label,
 		layerName: `foshan:nanhai_sentinel2_20220404_L2A_MSS_extend_${item.key}_color`,
 		active: false,
-		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		url: '/foshan',
 	})),
 	'20231016': names.map((item, index) => ({
 		id: index,
@@ -150,6 +150,14 @@ export const waterLayersMap: Record<string, LayerNode[]> = {
 		key: item.key,
 		name: item.label,
 		layerName: `foshan:nanhai_sentinel2_20231225_L2A_extend_ROI_${item.key}_color`,
+		active: false,
+		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+	})),
+	'20230725': names.map((item, index) => ({
+		id: index,
+		key: item.key,
+		name: item.label,
+		layerName: `foshan:lishui_20230725_PMS2_Ref_mosaic_Geo_ROI_${item.key}_color`,
 		active: false,
 		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
 	})),

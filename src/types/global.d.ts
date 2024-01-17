@@ -107,7 +107,8 @@ declare global {
 		tiffLayerName?: string
 		layerType?: number
 		hide?: boolean
-    url?: string
+		url?: string
+		region?: string
 	}
 	declare interface AddLayerOptions {
 		host: string

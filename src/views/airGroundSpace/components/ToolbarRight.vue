@@ -15,7 +15,7 @@
 		</div>
 		<div class="date-select">
 			<Select :options="waterLayerOptions" :value="currentTime" @change="changeDate">
-				水质日期选择
+				水质日期
 			</Select>
 		</div>
 		<div class="atmosphereParams tool-bar-item">
@@ -29,22 +29,11 @@
 				>
 			</FunctionBox>
 		</div>
-		<div class="shadeLayers tool-bar-item">
-			<FunctionBox align="center" title="蒙版" type="atmosphere">
-				<Button
-					v-for="node in regionLayers"
-					:active="node.active"
-					:key="node.id"
-					@click="swithShadeLayer(node)"
-					>{{ node.name }}</Button
-				>
-			</FunctionBox>
-		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
@@ -54,6 +43,8 @@ import { buoyDataList } from '@/api/waterEnv/index'
 import MapUtility from '@/utils/MapUtility'
 import markerIconUrl from '@/assets/imagesWater/buoy0.png'
 import threadUtil from '@/utils/threadUtil'
+import eventbus from '@/utils/eventbus'
+
 const store = MapLayersStore()
 
 // 水质可选列表
@@ -76,14 +67,9 @@ const changeDate = (value: string) => {
 const waterLayers = computed(() => {
 	return store.waterLayersMap[store.defaultWaterTime]
 })
-const regionLayers = computed(() => store.regionLayers)
 
 const switchLayer = (node: LayerNode) => {
 	store.switchLayer(node)
-}
-
-const swithShadeLayer = (node: LayerNode) => {
-	store.swithShadeLayer(node)
 }
 
 // 记录浮标数据
@@ -145,12 +131,33 @@ const updateBuoyData = async () => {
 		}
 	}
 }
+
+onMounted(() => {
+	eventbus.$on('changeTime', (value: string) => {
+		if (
+			value === 'lishui' &&
+			!['20230725', '20231225'].includes(currentTime.value) &&
+			store.waterLayersMap['20230725']
+		) {
+			changeDate('20230725')
+		} else if (
+			value === 'no_lishui' &&
+			!['20210119', '20220404', '20231016'].includes(currentTime.value) &&
+			store.waterLayersMap['20210119']
+		) {
+			changeDate('20210119')
+		}
+	})
+})
+onBeforeUnmount(() => {
+	eventbus.$off('changeTime')
+})
 </script>
 
 <style lang="scss" scoped>
 .tool-bar {
 	position: absolute;
-	top: 85px;
+	top: 110px;
 	right: 25px;
 	width: 105px;
 	height: calc(100% - 160px);
@@ -229,10 +236,7 @@ const updateBuoyData = async () => {
 	height: 341px;
 	margin-top: 2px;
 }
-.shadeLayers {
-	height: 176px;
-	.function-box {
-		background-image: url(@/assets/images/atmosphere-small.png);
-	}
+.date-select {
+	padding-left: 8px;
 }
 </style>

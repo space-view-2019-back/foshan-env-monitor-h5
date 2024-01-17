@@ -271,7 +271,7 @@ window.onresize = threadUtil.debounce(() => {
 				.round {
 					width: 10px;
 					height: 10px;
-					border: 1px solid #448df2;
+					border: 2px solid #448df2;
 					border-radius: 50%;
 					cursor: pointer;
 
@@ -281,13 +281,14 @@ window.onresize = threadUtil.debounce(() => {
 				}
 				.round-line {
 					flex: 1;
-					height: 2px;
+					height: 3px;
 					background-color: #448df2;
 				}
 				.text {
 					position: absolute;
 					top: 60%;
 					left: 0;
+          font-weight: 600;
 					font-size: 12px;
 					color: #7c9abd;
 					white-space: nowrap;

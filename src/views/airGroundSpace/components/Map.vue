@@ -16,18 +16,18 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 const store = MapLayersStore()
 
 /**
- * 顺序（从底往上）：底图-各日期影像图-水质参数-湖泊矢量-river-markers-shade
+ * 顺序（从底往上）：底图-各日期影像图-river-水质参数-湖泊矢量-markers-shade
  */
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await store.initShade()
 	Bus.$emit('loadSelect')
 	// 从序列中选中一个默认时间
-	setDefaultActiveTimeNode('2021年1月19日')
+	setDefaultActiveTimeNode('2022年5月')
+	await MapUtility.instance().addLishuizhenRevier()
 	await threadUtil.sleep(1000)
 	await MapUtility.instance().addQiandenghu()
 	await MapUtility.instance().addHuangdongjing()
-	await MapUtility.instance().addLishuizhenRevier()
 	MapUtility.instance().addLabels(pointLabels)
 	// console.log(MapUtility.instance().MapControl?.getLayers())
 }

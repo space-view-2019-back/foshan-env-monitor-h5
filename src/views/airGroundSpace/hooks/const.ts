@@ -88,7 +88,7 @@ export const timeList = [
 		label: '2023年2月28日',
 		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20230228Sentinel2/tiles/{z}/{x}/{y}.png',
 	},
-]
+].filter((item) => !item.label.includes('日'))
 
 const names = [
 	{
@@ -128,6 +128,7 @@ export const waterLayersMap: Record<string, LayerNode[]> = {
 		layerName: `foshan:nanhai_sentinel2_20210119_L2A_extend_${item.key}_color`,
 		active: false,
 		url: 'http://116.205.233.38:8080/geoserver/foshan/wms', // 跨域转发到：http://116.205.233.38:8080/geoserver/foshan/wms
+		region: '南海区',
 	})),
 	'20220404': names.map((item, index) => ({
 		id: index,
@@ -135,23 +136,8 @@ export const waterLayersMap: Record<string, LayerNode[]> = {
 		name: item.label,
 		layerName: `foshan:nanhai_sentinel2_20220404_L2A_MSS_extend_${item.key}_color`,
 		active: false,
-		url: '/foshan',
-	})),
-	'20231016': names.map((item, index) => ({
-		id: index,
-		key: item.key,
-		name: item.label,
-		layerName: `foshan:nanhai_sentinel2_20231016_L2A_MSS_extend_${item.key}_color`,
-		active: false,
 		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
-	})),
-	'20231225': names.map((item, index) => ({
-		id: index,
-		key: item.key,
-		name: item.label,
-		layerName: `foshan:nanhai_sentinel2_20231225_L2A_extend_ROI_${item.key}_color`,
-		active: false,
-		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		region: '南海区',
 	})),
 	'20230725': names.map((item, index) => ({
 		id: index,
@@ -160,5 +146,24 @@ export const waterLayersMap: Record<string, LayerNode[]> = {
 		layerName: `foshan:lishui_20230725_PMS2_Ref_mosaic_Geo_ROI_${item.key}_color`,
 		active: false,
 		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		region: '里水镇',
+	})),
+	'20231016': names.map((item, index) => ({
+		id: index,
+		key: item.key,
+		name: item.label,
+		layerName: `foshan:nanhai_sentinel2_20231016_L2A_MSS_extend_${item.key}_color`,
+		active: false,
+		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		region: '南海区',
+	})),
+	'20231225': names.map((item, index) => ({
+		id: index,
+		key: item.key,
+		name: item.label,
+		layerName: `foshan:nanhai_sentinel2_20231225_L2A_extend_ROI_${item.key}_color`,
+		active: false,
+		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		region: '里水镇',
 	})),
 }

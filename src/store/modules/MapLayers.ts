@@ -36,14 +36,14 @@ const RegionLayers: LayerNode[] = [
 		key: 'nanhaiqu',
 		name: '南海区',
 		layer: null,
-		active: true,
+		active: false,
 	},
 	{
 		id: 2,
 		key: 'lishuizhen',
 		name: '里水镇',
 		layer: null,
-		active: false,
+		active: true,
 	},
 ]
 
@@ -53,7 +53,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 		return {
 			pointLayers: PointLayers, // 浮标数据
 			waterLayersMap: waterLayersMap,
-			defaultWaterTime: '20210119',
+			defaultWaterTime: '20230725',
 			defaultWaterIndex: 'NH3',
 			regionLayers: RegionLayers, // 蒙版
 		}
@@ -85,6 +85,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 			const activeRegion = this.regionLayers.find((e) => e.active)
 			await MapUtility.instance().addShadeByName(activeRegion!.key)
 		},
+		// 切换蒙版
 		async swithShadeLayer(node: LayerNode) {
 			if (node.active) {
 				// 删除蒙版
@@ -94,7 +95,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 			}
 			node.active = !node.active
 			this.regionLayers.forEach((e) => {
-				if (e.id !== node.id) {
+				if (e.key !== node.key) {
 					e.active = false
 				}
 			})
@@ -114,7 +115,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 			}
 			const waterLayers = this.waterLayersMap[this.defaultWaterTime]
 			waterLayers.forEach((item) => {
-				if (item.active && item.layer && item.id !== node.id) {
+				if (item.active && item.layer && item.key !== node.key) {
 					item.active = false
 					item.layer.setVisible(false)
 				}

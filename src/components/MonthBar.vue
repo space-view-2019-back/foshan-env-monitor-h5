@@ -288,7 +288,7 @@ window.onresize = threadUtil.debounce(() => {
 					position: absolute;
 					top: 60%;
 					left: 0;
-          font-weight: 600;
+          font-weight: 700;
 					font-size: 12px;
 					color: #7c9abd;
 					white-space: nowrap;
@@ -296,7 +296,8 @@ window.onresize = threadUtil.debounce(() => {
 					cursor: pointer;
 					user-select: none;
 					z-index: 999;
-
+          // 文字阴影
+					text-shadow: 0px 0px 4px rgba(0, 0, 0, 1);
 					&:hover {
 						color: #fff;
 					}

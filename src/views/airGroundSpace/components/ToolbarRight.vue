@@ -1,5 +1,24 @@
 <template>
 	<div class="tool-bar">
+		<div class="date-select tool-bar-item">
+			<FunctionBox align="center" title="监测时间" type="atmosphere">
+				<Select :options="waterLayerOptions" :value="currentTime" @change="changeDate">
+					<span class="text">{{ formatDate(currentTime) }}</span>
+				</Select>
+			</FunctionBox>
+		</div>
+		<div class="waterParams tool-bar-item">
+			<FunctionBox align="center" title="水质参数" type="atmosphere">
+				<Button
+					v-for="node in waterLayers"
+					:active="node.active"
+					:key="node.id"
+					@click="switchLayer(node)"
+					>{{ node.name }}</Button
+				>
+				<Button :active="false" :disabled="true" key="ph">pH值</Button>
+			</FunctionBox>
+		</div>
 		<div class="region tool-bar-item">
 			<FunctionBox>
 				<div class="switch">
@@ -11,22 +30,6 @@
 						>{{ item.name }}</SystemCheckBox
 					>
 				</div>
-			</FunctionBox>
-		</div>
-		<div class="date-select">
-			<Select :options="waterLayerOptions" :value="currentTime" @change="changeDate">
-				水质日期
-			</Select>
-		</div>
-		<div class="atmosphereParams tool-bar-item">
-			<FunctionBox align="center" title="水质参数" type="atmosphere">
-				<Button
-					v-for="node in waterLayers"
-					:active="node.active"
-					:key="node.id"
-					@click="switchLayer(node)"
-					>{{ node.name }}</Button
-				>
 			</FunctionBox>
 		</div>
 	</div>
@@ -53,11 +56,6 @@ const waterLayerOptions = computed(() => {
 		return { label: formatDate(item), value: item }
 	})
 })
-
-// formatDate
-const formatDate = (date: string) => {
-	return `${date.slice(0, 4)}年${date.slice(4, 6)}月${date.slice(6, 8)}日`
-}
 
 const currentTime = computed(() => store.defaultWaterTime)
 const changeDate = (value: string) => {
@@ -132,6 +130,14 @@ const updateBuoyData = async () => {
 	}
 }
 
+// 时间格式化
+const formatDate = (date: string) => {
+	const year = date.slice(0, 4)
+	const month = date.slice(4, 6)
+	const day = date.slice(6, 8)
+	return `${year}年${month}月${day}日`
+}
+
 onMounted(() => {
 	eventbus.$on('changeTime', (value: string) => {
 		if (
@@ -159,7 +165,7 @@ onBeforeUnmount(() => {
 	position: absolute;
 	top: 110px;
 	right: 25px;
-	width: 105px;
+	width: 110px;
 	height: calc(100% - 160px);
 	overflow-y: auto;
 	overflow-x: hidden;
@@ -175,7 +181,15 @@ onBeforeUnmount(() => {
 	}
 	:deep(.NSelect) {
 		color: #00e6ff;
-		transform: scale(0.9);
+		.text {
+			font-size: 12px !important ;
+      margin-left: 4px;
+		}
+		.icon {
+			transform: scale(0.85);
+			margin-left: 0 !important;
+			right: 1px;
+		}
 	}
 }
 .region {
@@ -232,11 +246,18 @@ onBeforeUnmount(() => {
 	}
 }
 
-.atmosphereParams {
-	height: 341px;
+.waterParams {
+	height: 381px;
 	margin-top: 2px;
 }
 .date-select {
-	padding-left: 8px;
+	height: 70px;
+	.function-box {
+		background-image: url(@/assets/images/atmosphere-small.png);
+	}
+	.function-box {
+		padding-left: 0px;
+		padding-right: 0px;
+	}
 }
 </style>

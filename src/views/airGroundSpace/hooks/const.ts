@@ -92,10 +92,6 @@ export const timeList = [
 
 const names = [
 	{
-		key: 'Chlorophyll_a',
-		label: '叶绿素a',
-	},
-	{
 		key: 'COD',
 		label: 'COD',
 	},
@@ -108,16 +104,20 @@ const names = [
 		label: '氨氮',
 	},
 	{
-		key: 'TN',
-		label: '总氮',
-	},
-	{
 		key: 'TP',
 		label: '总磷',
 	},
 	{
+		key: 'TN',
+		label: '总氮',
+	},
+	{
 		key: 'Turbidity',
 		label: '浑浊度',
+	},
+	{
+		key: 'Chlorophyll_a',
+		label: '叶绿素a',
 	},
 ]
 export const waterLayersMap: Record<string, LayerNode[]> = {

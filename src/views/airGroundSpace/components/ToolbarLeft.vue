@@ -1,7 +1,7 @@
 <template>
 	<div class="tool-bar">
 		<div class="shadeLayers tool-bar-item">
-			<FunctionBox align="center" type="atmosphere">
+			<FunctionBox align="center" title="区域" type="atmosphere">
 				<Button
 					v-for="node in regionLayers"
 					:active="node.active"
@@ -76,7 +76,7 @@ const swithShadeLayer = (node: LayerNode) => {
 }
 
 .shadeLayers {
-	height: 146px;
+	height: 176px;
 	.function-box {
 		background-image: url(@/assets/images/atmosphere-small.png);
 	}

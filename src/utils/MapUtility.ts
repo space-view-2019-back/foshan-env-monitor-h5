@@ -719,7 +719,7 @@ export default class MapUtility {
 			const style = new Style({
 				image: new Icon({
 					src: options?.markerIcon || markerIcon,
-					scale: 0.3,
+					scale: 0.75,
 				}),
 				text: new Text({
 					text: point.name,

@@ -47,7 +47,7 @@ import MapUtility from '@/utils/MapUtility'
 import markerIconUrl from '@/assets/imagesWater/buoy0.png'
 import threadUtil from '@/utils/threadUtil'
 import eventbus from '@/utils/eventbus'
-
+import { appendPoints } from '../hooks/const'
 const store = MapLayersStore()
 
 // 水质可选列表
@@ -108,9 +108,10 @@ const getBuoyData = async () => {
 				x: e.longitude,
 				y: e.latitude,
 				name: '',
+				scale: 0.75,
 			}
 		})
-		return points
+		return points.concat(appendPoints())
 	}
 }
 
@@ -183,7 +184,7 @@ onBeforeUnmount(() => {
 		color: #00e6ff;
 		.text {
 			font-size: 12px !important ;
-      margin-left: 4px;
+			margin-left: 4px;
 		}
 		.icon {
 			transform: scale(0.85);

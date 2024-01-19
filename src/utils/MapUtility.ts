@@ -43,6 +43,7 @@ interface Label {
 	x: number
 	y: number
 	name: string
+	scale: number
 }
 var projection = getProjection('EPSG:4326')
 var projectionExtent = projection?.getExtent()
@@ -719,7 +720,7 @@ export default class MapUtility {
 			const style = new Style({
 				image: new Icon({
 					src: options?.markerIcon || markerIcon,
-					scale: 0.75,
+					scale: point.scale || 0.75,
 				}),
 				text: new Text({
 					text: point.name,

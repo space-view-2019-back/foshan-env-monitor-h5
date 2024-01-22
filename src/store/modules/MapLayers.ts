@@ -77,9 +77,9 @@ export const MapLayersStore = defineStore('mapLayer', {
 					}
 				})
 			})
-			setTimeout(() => {
-				console.log(MapUtility.instance().MapControl?.getLayers())
-			}, 2000)
+			// setTimeout(() => {
+			// 	console.log(MapUtility.instance().MapControl?.getLayers())
+			// }, 2000)
 		},
 		async initShade() {
 			const activeRegion = this.regionLayers.find((e) => e.active)

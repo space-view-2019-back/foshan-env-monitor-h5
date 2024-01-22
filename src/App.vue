@@ -22,8 +22,8 @@ import MessageApi from '@/components/MessageApi.vue'
 import DialogApi from '@/components/DialogApi.vue'
 import { NConfigProvider, NMessageProvider, zhCN, dateZhCN, NDialogProvider } from 'naive-ui'
 import WebSoken from '@/components/WebSoken.vue'
-import { userStore } from '@/store/modules/user'
-import { useRouter } from 'vue-router'
+// 自动提醒用户刷新
+import { Updater } from '@/utils/update'
 
 export default {
 	name: 'App',
@@ -36,22 +36,20 @@ export default {
 		DialogApi,
 	},
 	setup() {
-		const user = userStore()
-		const router = useRouter()
-
-		// watch(
-		// 	() => router.currentRoute.value,
-		// 	(n: any) => {
-		// 		const hash = location.hash
-		// 		if (hash.indexOf('/login') === -1 && !user.userInfo.nickname) {
-		// 			user.getUserInfo()
-		// 		}
-		// 	},
-		// 	{ immediate: true }
-		// )
-
-		onBeforeMount(async () => {})
-
+		// 提醒用户刷新1
+		const updater = new Updater({
+			timer: 1000 * 10,
+		})
+		updater.on('no-update', () => {
+			console.log('no-update')
+		})
+		// 更新通知
+		updater.on('update', () => {
+			window.$message.info('检测到新版本，请刷新页面', {
+				closable: true,
+				duration: 5000,
+			})
+		})
 		return {
 			zhCN,
 			dateZhCN,

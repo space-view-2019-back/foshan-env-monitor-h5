@@ -62,6 +62,7 @@ export default defineConfig({
 						return id.toString().split('node_modules/')[1].split('/')[0].toString()
 					}
 				},
+				entryFileNames: `assets/[name].[hash].${new Date().getTime()}.js`,
 			},
 		},
 	},

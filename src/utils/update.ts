@@ -65,3 +65,8 @@ export class Updater {
 		}
 	}
 }
+
+export function useUpdate(timer: number): Updater {
+	const updater = new Updater({ timer })
+	return updater
+}

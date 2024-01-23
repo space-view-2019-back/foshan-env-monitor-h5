@@ -1,4 +1,4 @@
-import { Feature, Map, View } from 'ol'
+import { Feature, Map, MapEvent, View } from 'ol'
 import { Layer, WebGLTile as TileLayer, Tile as CanvasTile, Vector as VectorLayer } from 'ol/layer'
 import { OSM, TileWMS, XYZ, Vector as VectorSource, WMTS, BingMaps } from 'ol/source'
 import { fromLonLat, getTransform, transformExtent, get as getProjection } from 'ol/proj'
@@ -9,14 +9,7 @@ import Polygon, { circular, fromExtent } from 'ol/geom/Polygon'
 import { Style, Fill, Stroke, Icon, Text } from 'ol/style'
 import Service from '../service'
 import microstationIcon from '../assets/images/station.svg'
-import stationLevel1 from '../assets/images/station-l1.svg'
-import stationLevel2 from '../assets/images/station-l2.svg'
-import stationLevel3 from '../assets/images/station-l3.svg'
-import stationLevel4 from '../assets/images/station-l4.svg'
-import stationLevel5 from '../assets/images/station-l5.svg'
-import stationLevel6 from '../assets/images/station-l6.svg'
 import sectionIcon from '../assets/imagesWater/section.png'
-import autoSectionIcon from '../assets/imagesWater/section_auto.png'
 import { Extent, boundingExtent, extend, getTopLeft } from 'ol/extent'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
 import pakoUtil from '@/utils/pakoUtil.js'
@@ -43,7 +36,7 @@ interface Label {
 	x: number
 	y: number
 	name: string
-	scale: number
+	scale?: number
 }
 var projection = getProjection('EPSG:4326')
 var projectionExtent = projection?.getExtent()
@@ -160,7 +153,9 @@ export default class MapUtility {
 			}
 		}
 
-		this.MapControl.on('moveend', (e) => {
+		this.MapControl.on('moveend', (e:MapEvent) => {
+      console.log(e)
+      
 			storeCommon.center = this.MapControl?.getView().getCenter()!
 			storeCommon.zoom = this.MapControl?.getView().getZoom()!
 			storeCommon.isShp = storeCommon.zoom < 13

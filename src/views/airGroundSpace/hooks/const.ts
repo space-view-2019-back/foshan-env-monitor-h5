@@ -88,6 +88,10 @@ export const timeList = [
 		label: '2023年2月28日',
 		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20230228Sentinel2/tiles/{z}/{x}/{y}.png',
 	},
+	{
+		label: '2023年7月', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen22_23/tiles/{z}/{x}/{y}.png',
+	},
 ].filter((item) => !item.label.includes('日'))
 
 const names = [

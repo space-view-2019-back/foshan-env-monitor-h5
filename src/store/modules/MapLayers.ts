@@ -22,6 +22,13 @@ const PointLayers: LayerNode[] = [
 		active: false,
 		disabled: false,
 	},
+  {
+		id: 1,
+		key: 'monitor',
+		name: '河涌监测站',
+		active: false,
+		disabled: false,
+	},
 ]
 
 const RegionLayers: LayerNode[] = [

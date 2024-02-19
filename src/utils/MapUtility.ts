@@ -102,6 +102,7 @@ export default class MapUtility {
 	public saroundingRegionLayer: VectorLayer<VectorSource> | undefined
 	private markerLayer: VectorLayer<VectorSource> | undefined
 	private markerBuoLayer: VectorLayer<VectorSource> | undefined
+	private markerHeyongLayer: VectorLayer<VectorSource> | undefined
 	public airClickFunc: any
 
 	private Dispose() {
@@ -153,9 +154,9 @@ export default class MapUtility {
 			}
 		}
 
-		this.MapControl.on('moveend', (e:MapEvent) => {
-      console.log(e)
-      
+		this.MapControl.on('moveend', (e: MapEvent) => {
+			console.log(e)
+
 			storeCommon.center = this.MapControl?.getView().getCenter()!
 			storeCommon.zoom = this.MapControl?.getView().getZoom()!
 			storeCommon.isShp = storeCommon.zoom < 13
@@ -691,6 +692,7 @@ export default class MapUtility {
 		})
 	}
 
+	// 添加浮标数据
 	public addBuoLabels(
 		arr: Label[],
 		options?: {
@@ -737,6 +739,55 @@ export default class MapUtility {
 	}
 	public clearBuoLabels() {
 		this.markerBuoLayer?.getSource()?.clear()
+	}
+
+	// 添加监测站markerHeyongLayer
+	public addHeyongLabels(
+		arr: Label[],
+		options?: {
+			layerName: string
+			markerIcon: string
+		}
+	) {
+		if (!this.markerHeyongLayer) {
+			this.markerHeyongLayer = new VectorLayer({
+				source: new VectorSource({
+					wrapX: false,
+				}),
+			})
+			this.markerHeyongLayer.set('name', '河涌监测站')
+			// 插入到蒙版下面一层
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - 1,
+				this.markerHeyongLayer
+			)
+		}
+		arr.forEach((point) => {
+			const style = new Style({
+				image: new Icon({
+					src: options?.markerIcon || markerIcon,
+					scale: point.scale || 0.75,
+				}),
+				text: new Text({
+					text: point.name,
+					fill: new Fill({
+						color: 'white',
+					}),
+					font: '14px 微软雅黑',
+					offsetY: -22,
+					backgroundFill: new Fill({
+						color: 'rgb(71, 71, 71)',
+					}),
+					overflow: true,
+				}),
+			})
+			const feature = new Feature(new Point([point.x, point.y]))
+			this.markerHeyongLayer!.getSource()?.addFeature(feature)
+			feature.setStyle(style)
+		})
+	}
+	public clearHeyongLabels() {
+		this.markerHeyongLayer?.getSource()?.clear()
 	}
 
 	public async addMicrostation(pstyle?: StyleLike, circle?: boolean, layer?: any): Promise<any> {
@@ -915,7 +966,7 @@ export default class MapUtility {
 		}
 	}
 	// 缩放至多点
-	public zoomToPoints(points: Coordinate[]) {
+	public zoomToPoints(points: Coordinate[], padding?: number[]) {
 		const extent = boundingExtent(points)
 		if (!extent.every(Number.isFinite)) {
 			throw new Error('Invalid coordinates')
@@ -923,7 +974,7 @@ export default class MapUtility {
 		// 扩展边界框以确保所有点都可见
 		extend(extent, extent)
 		this.MapControl?.getView().fit(extent, {
-			padding: [50, 50, 50, 50], // 可选的填充
+			padding: padding || [50, 50, 50, 50], // 可选的填充
 			duration: 500, // 可选的动画持续时间（毫秒）
 		})
 	}

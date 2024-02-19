@@ -26,7 +26,7 @@
 						v-for="item in store.pointLayers"
 						:key="item.name"
 						:active="item.active"
-						@click="changePointLayer(item)"
+						@click="showCheckBox(item)"
 						>{{ item.name }}</SystemCheckBox
 					>
 				</div>
@@ -45,6 +45,7 @@ import SystemCheckBox from '@/components/SystemCheckBox.vue'
 import { buoyDataList } from '@/api/waterEnv/index'
 import MapUtility from '@/utils/MapUtility'
 import markerIconUrl from '@/assets/imagesWater/buoy0.png'
+import markerIconUrl2 from '@/assets/imagesWater/marker.png'
 import threadUtil from '@/utils/threadUtil'
 import eventbus from '@/utils/eventbus'
 import { appendPoints } from '../hooks/const'
@@ -70,9 +71,19 @@ const switchLayer = (node: LayerNode) => {
 	store.switchLayer(node)
 }
 
-// 记录浮标数据
+// 控制checkbox的显示
+
+const showCheckBox = async (node: LayerNode) => {
+	if (node.key === 'buoyData') {
+		await changebuoyLayer(node)
+	} else if (node.key === 'monitor') {
+		await changeMonitorLayer(node)
+	}
+}
+
+// 浮标数据显隐
 const isBuoyOpen = ref(false)
-const changePointLayer = async (node: LayerNode) => {
+const changebuoyLayer = async (node: LayerNode) => {
 	if (node.active) {
 		MapUtility.instance().clearBuoLabels()
 		node.active = false
@@ -95,6 +106,32 @@ const changePointLayer = async (node: LayerNode) => {
 	// setTimeout(() => {
 	// 	console.log(MapUtility.instance().MapControl?.getLayers())
 	// }, 2000)
+}
+
+// 河涌监测站显隐
+const changeMonitorLayer = async (node: LayerNode) => {
+	if (node.active) {
+		MapUtility.instance().clearHeyongLabels()
+		node.active = false
+	} else {
+		const points = [
+			{ name: '里水河断面1', x: 113.161881, y: 23.197493 },
+			{ name: '里水河断面2', x: 113.137995, y: 23.198948 },
+			{ name: '南围公涌断面', x: 113.136207, y: 23.241635 },
+			{ name: '泥蒲涌断面', x: 113.149617, y: 23.194743 },
+			{ name: '高顶尾涌断面', x: 113.113067, y: 23.228929 },
+		]
+		MapUtility.instance().addHeyongLabels(points, {
+			layerName: '河涌监测站',
+			markerIcon: markerIconUrl2,
+		})
+		node.active = true
+		// 缩放
+		MapUtility.instance().zoomToPoints(
+			points.map((e) => [e.x, e.y]),
+			[150, 100, 150, 100]
+		)
+	}
 }
 
 const getBuoyData = async () => {
@@ -195,7 +232,7 @@ onBeforeUnmount(() => {
 }
 .region {
 	width: 100%;
-	height: 48px;
+	height: 78px;
 	padding-top: 5px;
 	font-size: 12px;
 	.switch {

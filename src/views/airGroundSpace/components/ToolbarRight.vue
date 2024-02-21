@@ -120,6 +120,8 @@ const changeMonitorLayer = async (node: LayerNode) => {
 			{ name: '南围公涌断面', x: 113.136207, y: 23.241635 },
 			{ name: '泥蒲涌断面', x: 113.149617, y: 23.194743 },
 			{ name: '高顶尾涌断面', x: 113.113067, y: 23.228929 },
+			{ name: '里水河断面3', x: 113.168777, y: 23.172469 },
+			{ name: '山脚闸站外断面', x: 113.116760, y: 23.250747 },
 		]
 		MapUtility.instance().addHeyongLabels(points, {
 			layerName: '河涌监测站',
@@ -129,7 +131,7 @@ const changeMonitorLayer = async (node: LayerNode) => {
 		// 缩放
 		MapUtility.instance().zoomToPoints(
 			points.map((e) => [e.x, e.y]),
-			[150, 100, 150, 100]
+			[120, 150, 150, 100]
 		)
 	}
 }

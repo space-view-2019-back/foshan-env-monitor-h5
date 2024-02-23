@@ -23,7 +23,7 @@ async function initMap() {
 	await store.initShade()
 	Bus.$emit('loadSelect')
 	// 从序列中选中一个默认时间
-	setDefaultActiveTimeNode('2022年5月')
+	setDefaultActiveTimeNode('2023年7月(里水)')
 	await MapUtility.instance().addLishuizhenRevier()
 	await threadUtil.sleep(1000)
 	await MapUtility.instance().addQiandenghu()

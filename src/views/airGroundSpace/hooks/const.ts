@@ -13,12 +13,36 @@ export const pointLabels = [
 
 export const timeList = [
 	{
+		label: '2016年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2016/tiles/{z}/{x}/{y}.png',
+	},
+	{
 		label: '2016年11月-12月',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai20161112/tiles/{z}/{x}/{y}.png',
 	},
 	{
+		label: '2017年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2017/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2018年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2018/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2019年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2019/tiles/{z}/{x}/{y}.png',
+	},
+	{
 		label: '2019年12月',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai201912/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2020年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2020/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		label: '2021年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2021/tiles/{z}/{x}/{y}.png',
 	},
 	{
 		label: '2021年1月4日',
@@ -57,6 +81,10 @@ export const timeList = [
 		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20211210Sentinel2/tiles/{z}/{x}/{y}.png',
 	},
 	{
+		label: '2022年(里水)', //里水镇
+		url: 'https://tiles.qxsjcloud.com/services/lishuizhen2022/tiles/{z}/{x}/{y}.png',
+	},
+	{
 		label: '2022年5月',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai_202205/tiles/{z}/{x}/{y}.png',
 	},
@@ -89,7 +117,7 @@ export const timeList = [
 		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu20230228Sentinel2/tiles/{z}/{x}/{y}.png',
 	},
 	{
-		label: '2023年7月', //里水镇
+		label: '2023年7月(里水)', //里水镇
 		url: 'https://tiles.qxsjcloud.com/services/lishuizhen22_23/tiles/{z}/{x}/{y}.png',
 	},
 ].filter((item) => !item.label.includes('日'))

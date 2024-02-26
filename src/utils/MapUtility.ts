@@ -972,7 +972,7 @@ export default class MapUtility {
 		// 扩展边界框以确保所有点都可见
 		extend(extent, extent)
 		this.MapControl?.getView().fit(extent, {
-			padding: padding || [50, 50, 50, 50], // 可选的填充
+			padding: padding || [120, 150, 150, 100], // 可选的填充
 			duration: 500, // 可选的动画持续时间（毫秒）
 		})
 	}

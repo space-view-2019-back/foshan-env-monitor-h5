@@ -155,10 +155,7 @@ const changeMonitorLayer = async (node: LayerNode) => {
 		})
 		node.active = true
 		// 缩放
-		MapUtility.instance().zoomToPoints(
-			points.map((e) => [e.x, e.y]),
-			[120, 150, 150, 100]
-		)
+		MapUtility.instance().zoomToPoints(points.map((e) => [e.x, e.y]))
 	}
 }
 

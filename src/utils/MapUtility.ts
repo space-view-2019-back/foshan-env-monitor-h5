@@ -155,8 +155,6 @@ export default class MapUtility {
 		}
 
 		this.MapControl.on('moveend', (e: MapEvent) => {
-			console.log(e)
-
 			storeCommon.center = this.MapControl?.getView().getCenter()!
 			storeCommon.zoom = this.MapControl?.getView().getZoom()!
 			storeCommon.isShp = storeCommon.zoom < 13

@@ -3,7 +3,7 @@
 		<div class="date-select tool-bar-item">
 			<FunctionBox align="center" title="监测时间" type="atmosphere">
 				<Select :options="waterLayerOptions" :value="currentTime" @change="changeDate">
-					<span class="text">{{ formatDate(currentTime) }}</span>
+					<span class="text">{{ getFormatDate }}</span>
 				</Select>
 			</FunctionBox>
 		</div>
@@ -53,9 +53,35 @@ const store = MapLayersStore()
 
 // 水质可选列表
 const waterLayerOptions = computed(() => {
-	return Object.keys(store.waterLayersMap).map((item) => {
+	const options = Object.keys(store.waterLayersMap).map((item) => {
 		return { label: formatDate(item), value: item }
 	})
+	// 排序
+	options.sort((a, b) => a.value.localeCompare(b.value))
+	return options
+})
+
+// 时间格式化
+const formatDate = (date: string) => {
+	const year = date.slice(0, 4)
+	const month = date.slice(4, 6)
+	const day = date.slice(6, 8)
+	const append = date.slice(8)
+	if (append) {
+		return `${year}年${month}月${day}日(${append})`
+	} else {
+		return `${year}年${month}月${day}日`
+	}
+}
+
+// 监测时间
+const getFormatDate = computed(() => {
+	const label = formatDate(currentTime.value)
+	if (label.length <= 11) {
+		return label
+	} else {
+		return label.slice(0, 10) + '...'
+	}
 })
 
 const currentTime = computed(() => store.defaultWaterTime)
@@ -121,7 +147,7 @@ const changeMonitorLayer = async (node: LayerNode) => {
 			{ name: '泥蒲涌断面', x: 113.149617, y: 23.194743 },
 			{ name: '高顶尾涌断面', x: 113.113067, y: 23.228929 },
 			{ name: '里水河断面3', x: 113.168777, y: 23.172469 },
-			{ name: '山脚闸站外断面', x: 113.116760, y: 23.250747 },
+			{ name: '山脚闸站外断面', x: 113.11676, y: 23.250747 },
 		]
 		MapUtility.instance().addHeyongLabels(points, {
 			layerName: '河涌监测站',
@@ -170,22 +196,14 @@ const updateBuoyData = async () => {
 	}
 }
 
-// 时间格式化
-const formatDate = (date: string) => {
-	const year = date.slice(0, 4)
-	const month = date.slice(4, 6)
-	const day = date.slice(6, 8)
-	return `${year}年${month}月${day}日`
-}
-
 onMounted(() => {
 	eventbus.$on('changeTime', (value: string) => {
 		if (
 			value === 'lishui' &&
-			!['20230725', '20231225'].includes(currentTime.value) &&
-			store.waterLayersMap['20230725']
+			!currentTime.value.includes('里水') &&
+			store.waterLayersMap['20230725里水']
 		) {
-			changeDate('20230725')
+			changeDate('20230725里水')
 		} else if (
 			value === 'no_lishui' &&
 			!['20210119', '20220404', '20231016'].includes(currentTime.value) &&

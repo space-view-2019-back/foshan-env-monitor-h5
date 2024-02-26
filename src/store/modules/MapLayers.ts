@@ -60,7 +60,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 		return {
 			pointLayers: PointLayers, // 浮标数据
 			waterLayersMap: waterLayersMap,
-			defaultWaterTime: '20230725',
+			defaultWaterTime: '20230725里水',
 			defaultWaterIndex: 'NH3',
 			regionLayers: RegionLayers, // 蒙版
 		}

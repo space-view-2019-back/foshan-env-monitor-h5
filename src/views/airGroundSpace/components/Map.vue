@@ -29,6 +29,13 @@ async function initMap() {
 	await MapUtility.instance().addQiandenghu()
 	await MapUtility.instance().addHuangdongjing()
 	MapUtility.instance().addLabels(pointLabels)
+	// setTimeout(() => {
+	// 	MapUtility.instance().addWmsLayer({
+	// 		host: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+	// 		layerName: 'foshan:lishui_sentinel2_20230119_COD_color',
+	// 		index: 1,
+	// 	})
+	// }, 2000)
 	// console.log(MapUtility.instance().MapControl?.getLayers())
 }
 

@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, toRaw } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
@@ -104,6 +104,8 @@ const showCheckBox = async (node: LayerNode) => {
 		await changebuoyLayer(node)
 	} else if (node.key === 'monitor') {
 		await changeMonitorLayer(node)
+	} else if (node.key === 'ps_hb1') {
+		await changeDeformationLayer(node)
 	}
 }
 
@@ -156,6 +158,37 @@ const changeMonitorLayer = async (node: LayerNode) => {
 		node.active = true
 		// 缩放
 		MapUtility.instance().zoomToPoints(points.map((e) => [e.x, e.y]))
+	}
+}
+
+/**
+ * 变形监测
+ */
+const changeDeformationLayer = async (node: LayerNode) => {
+	console.log(node)
+
+	if (node.active) {
+		MapUtility.instance().MapControl?.removeLayer(toRaw(node.layer))
+		node.layer = null
+		node.active = false
+	} else {
+		node.layer = MapUtility.instance().addWmsLayer({
+			host: node.url as string,
+			layerName: node.layerName!,
+			index: 1,
+		})
+		// 打开佛山的蒙版
+		const foshanNode = store.regionLayers.find((e) => e.name === '佛山市')
+		store.swithShadeLayer(foshanNode!, false)
+		// 定位到坐标
+		MapUtility.instance().zoomToPoints([
+			[113.112376, 23.071275],
+			[113.163611, 22.982303],
+			[113.032187, 22.918655],
+			[112.968578, 22.979402],
+		])
+		node.layer.setOpacity(0.85)
+		node.active = true
 	}
 }
 
@@ -249,7 +282,7 @@ onBeforeUnmount(() => {
 }
 .region {
 	width: 100%;
-	height: 78px;
+	height: 98px;
 	padding-top: 5px;
 	font-size: 12px;
 	.switch {

@@ -141,7 +141,7 @@ export default class MapUtility {
 				// center: fromLonLat([106.7561064, 28.85]),
 				center: storeCommon.center,
 				zoom: storeCommon.zoom,
-				maxZoom: 18.5,
+				maxZoom: 21,
 			}),
 		})
 
@@ -520,7 +520,7 @@ export default class MapUtility {
 	/**
 	 * 根究名称加载geojson
 	 */
-	public async addShadeByName(fileName: string) {
+	public async addShadeByName(fileName: string, isZoomTo = true) {
 		this.removeLayersByName('shade')
 		await Service.get({
 			url: `/${fileName}.json`,
@@ -532,7 +532,7 @@ export default class MapUtility {
 			} catch {
 				console.error('json字符串转换为Feature对象时出错！')
 			}
-			MapUtility.instance().draw(features, true)
+			MapUtility.instance().draw(features, isZoomTo)
 		})
 	}
 

@@ -5,16 +5,22 @@
 			<div class="btn" @click="changeCurtain" :class="{ active: btn2 }">拉帘对比</div>
 		</div>
 	</div>
-	<img :src="tempUrl" v-if="isShowLegend" alt="" />
+	<img class="img1" :src="bianxingUrl" v-if="isShowBianxing" alt="" />
+	<img class="img2" :src="waterUrl" v-if="isShowLegend" alt="" />
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { ecologyStore } from '@/store/modules/ecology'
 import Bus from '@/utils/eventbus'
-import tempUrl from '@/assets/imagesWater/status/temp.png'
+import bianxingUrl from '@/assets/imagesWater/bianxing.png'
+import waterUrl from '@/assets/imagesWater/status/temp.png'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 const store = MapLayersStore()
+
+const isShowBianxing = computed(() => {
+	return store.pointLayers.find((e) => e.name === '变形监测')?.active
+})
 
 const isShowLegend = computed(() => {
 	return store.waterLayersMap[store.defaultWaterTime].find((e) => e.active)
@@ -90,7 +96,16 @@ const changeCurtain = () => {
 		}
 	}
 }
-img {
+.img1 {
+	position: absolute;
+	right: 160px;
+	bottom: 100px;
+	width: 120px;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.img2 {
 	position: absolute;
 	right: 2%;
 	bottom: 60px;

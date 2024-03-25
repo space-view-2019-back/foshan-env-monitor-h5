@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref,  withDefaults, watch, defineEmits, onMounted } from 'vue'
+import { withDefaults } from 'vue'
 type PropsType = {
 	active?: boolean
 	size?: string

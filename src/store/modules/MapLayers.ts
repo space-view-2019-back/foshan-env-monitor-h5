@@ -22,12 +22,22 @@ const PointLayers: LayerNode[] = [
 		active: false,
 		disabled: false,
 	},
-  {
+	{
 		id: 1,
 		key: 'monitor',
 		name: '河涌监测站',
 		active: false,
 		disabled: false,
+	},
+	{
+		id: 3,
+		key: 'ps_hb1',
+		name: '沉降监测',
+		active: false,
+		disabled: false,
+		layer: null,
+		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		layerName: 'foshan:ps_hb1',
 	},
 ]
 
@@ -93,7 +103,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 			await MapUtility.instance().addShadeByName(activeRegion!.key)
 		},
 		// 切换蒙版
-		async swithShadeLayer(node: LayerNode) {
+		async swithShadeLayer(node: LayerNode, isZoomTo = true) {
 			if (node.active) {
 				// 删除蒙版
 				MapUtility.instance().removeLayersByName('shade')
@@ -106,7 +116,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 					e.active = false
 				}
 			})
-			await MapUtility.instance().addShadeByName(node.key)
+			await MapUtility.instance().addShadeByName(node.key, isZoomTo)
 		},
 		// 切换水质参数图层
 		switchLayer(node: LayerNode) {

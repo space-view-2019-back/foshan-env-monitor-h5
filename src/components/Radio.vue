@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts" setup>
-import {  withDefaults, defineEmits } from 'vue'
+import { withDefaults } from 'vue'
 
 type propsType = {
 	active: boolean

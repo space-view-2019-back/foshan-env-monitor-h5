@@ -19,7 +19,7 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 const store = MapLayersStore()
 
 const isShowBianxing = computed(() => {
-	return store.pointLayers.find((e) => e.name === '变形监测')?.active
+	return store.pointLayers.find((e) => e.name === '沉降监测')?.active
 })
 
 const isShowLegend = computed(() => {

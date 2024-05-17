@@ -29,16 +29,16 @@ const PointLayers: LayerNode[] = [
 		active: false,
 		disabled: false,
 	},
-	{
-		id: 3,
-		key: 'ps_hb1',
-		name: '沉降监测',
-		active: false,
-		disabled: false,
-		layer: null,
-		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
-		layerName: 'foshan:ps_hb1',
-	},
+	// {
+	// 	id: 3,
+	// 	key: 'ps_hb1',
+	// 	name: '沉降监测',
+	// 	active: false,
+	// 	disabled: false,
+	// 	layer: null,
+	// 	url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+	// 	layerName: 'foshan:ps_hb1',
+	// },
 ]
 
 const RegionLayers: LayerNode[] = [

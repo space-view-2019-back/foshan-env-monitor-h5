@@ -282,7 +282,7 @@ onBeforeUnmount(() => {
 }
 .region {
 	width: 100%;
-	height: 98px;
+	height: 76px;
 	padding-top: 5px;
 	font-size: 12px;
 	.switch {

@@ -288,6 +288,15 @@ export const waterLayersMap: Record<string, LayerNode[]> = {
 		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
 		region: '里水镇',
 	})),
+	'20240413里水': names.map((item, index) => ({
+		id: index,
+		key: item.key,
+		name: item.label,
+		layerName: `foshan:lishui_sentinel2_20240413_Rectangle_ROI_${item.key}`,
+		active: false,
+		url: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+		region: '里水镇',
+	})),
 }
 
 export const appendPoints = () => {

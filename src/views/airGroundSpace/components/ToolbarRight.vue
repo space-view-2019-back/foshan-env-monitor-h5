@@ -13,6 +13,7 @@
 					v-for="node in waterLayers"
 					:active="node.active"
 					:key="node.id"
+					:disabled="node.disabled"
 					@click="switchLayer(node)"
 					>{{ node.name }}</Button
 				>

@@ -5,14 +5,7 @@ import { visualizer } from 'rollup-plugin-visualizer'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-	plugins: [
-		vue({
-			script: {
-				defineModel: true,
-			},
-		}),
-		visualizer({ open: true, brotliSize: true, filename: 'report.html' }),
-	],
+	plugins: [vue(), visualizer({ open: true, brotliSize: true, filename: 'report.html' })],
 	server: {
 		host: '0.0.0.0',
 		https: false,
@@ -24,7 +17,7 @@ export default defineConfig({
 			//     rewrite: (path) => path.replace(/^\/baseApi/, ''),
 			//   },
 			'/bd': {
-				target: 'http://116.205.233.38:7022/bd/',
+				target: 'http://183.238.194.83:9002/bd/',
 				changeOrigin: true,
 				rewrite: (path) => path.replace(/^\/bd/, ''),
 			},

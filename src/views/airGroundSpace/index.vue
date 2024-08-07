@@ -8,7 +8,7 @@
 		<MonthBar :data="data" class="month-bar" v-show="!isSwipe" />
 		<Foot />
 
-		<SelectDateSwipe v-model="isSwipe" />
+		<SelectDateSwipe v-model:is-swipe="isSwipe" />
 	</div>
 </template>
 

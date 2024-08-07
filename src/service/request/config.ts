@@ -5,7 +5,7 @@ if (process.env.NODE_ENV === 'development') {
 	BASE_URL = '/bd'
 } else if (process.env.NODE_ENV == 'production') {
 	// BASE_URL = 'http://10.67.206.5:9092/'
-	BASE_URL = 'http://116.205.233.38:7022/bd/'
+	BASE_URL = 'http://183.238.194.83:9002/bd/'
 } else {
 	BASE_URL = 'http://test'
 }

@@ -1,8 +1,8 @@
 <template>
-	<div id="waht?" class="select-date-compare" v-if="isSwipe">
+	<div id="waht?" class="select-date-compare" v-show="isSwipe">
 		<n-select
 			v-model:value="storeRef.leftValue.value"
-			:options="storeRef.options.value"
+			:options="getLeftOption"
 			@update:value="
 				(value, option) => {
 					handleUpdateValue(value, option, false)
@@ -11,10 +11,10 @@
 			class="my-select"
 		/>
 	</div>
-	<div id="waht?" class="select-date-compare-right" v-if="isSwipe">
+	<div id="waht?" class="select-date-compare-right" v-show="isSwipe">
 		<n-select
 			v-model:value="storeRef.rightVaue.value"
-			:options="storeRef.options.value"
+			:options="getRightOption"
 			@update:value="
 				(value, option) => {
 					handleUpdateValue(value, option, true)
@@ -27,7 +27,7 @@
 
 <script lang="ts" setup>
 import { NSelect } from 'naive-ui'
-import { toRaw, onUnmounted, defineModel } from 'vue'
+import { toRaw, onUnmounted, computed } from 'vue'
 import Bus from '@/utils/eventbus'
 import { swipeStroe } from '@/store/modules/swipeOption'
 import MapUtility from '@/utils/MapUtility'
@@ -36,16 +36,29 @@ import 'ol-ext/dist/ol-ext.min.css'
 import Swipe from 'ol-ext/control/Swipe'
 import { timeList } from '../hooks/const'
 
+const props = defineProps({
+	isSwipe: {
+		type: Boolean,
+		default: false,
+	},
+})
+
+const emits = defineEmits(['update:isSwipe'])
+
 const store = swipeStroe()
 const storeRef = storeToRefs(store)
-const isSwipe = defineModel<boolean>()
+
+const getLeftOption = computed(() => {
+	return storeRef.options.value.filter((item) => item.value !== storeRef.rightVaue.value)
+})
+const getRightOption = computed(() => {
+	return storeRef.options.value.filter((item) => item.value !== storeRef.leftValue.value)
+})
 
 function setVisible(pVisible: boolean) {
-	isSwipe.value = pVisible
+	emits('update:isSwipe', pVisible)
 }
 function handleUpdateValue(value: string, option: swipeOptionNode, right: boolean) {
-	console.log(option.layer)
-
 	if (option.layer) {
 		const l = toRaw(option.layer)
 		console.log(l)
@@ -60,7 +73,7 @@ function handleUpdateValue(value: string, option: swipeOptionNode, right: boolea
 const setSwipeFromChange = (data: any) => {
 	store.leftValue = store.options[data.leftIndex].value
 	store.rightVaue = store.options[data.rightIndex].value
-	if (!isSwipe.value) {
+	if (!props.isSwipe) {
 		return
 	}
 	const l = toRaw(store.options[data.leftIndex].layer)
